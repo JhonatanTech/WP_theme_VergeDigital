@@ -8,7 +8,8 @@ require_once get_template_directory() . '/inc/seo.php';
 function vergedigital_scripts()
 {
     wp_enqueue_style('vergedigital-style', get_stylesheet_directory_uri() . '/css/style.css', array(), filemtime(get_stylesheet_directory() . '/css/style.css'));
-    wp_enqueue_style('animate-css', 'https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css', array(), '4.1.1');
+    // animate.css (CDN) saiu: o tema só usava 3 animações dele (backInUp,
+    // backInLeft, backInRight), que agora estão em css/sass/_keyframes.scss.
 
     // jQuery no rodapé: no <head> ele bloqueava a renderização da página.
     // Só é carregado na home (o único uso é o Slick); nas outras páginas ele
@@ -84,7 +85,7 @@ add_action('wp_footer', 'vergedigital_model_viewer_deferred', 30);
 // "all" quando termina de baixar.
 function vergedigital_async_styles($tag, $handle)
 {
-    if (!in_array($handle, array('slick-carousel', 'slick-carousel-theme', 'animate-css'), true)) {
+    if (!in_array($handle, array('slick-carousel', 'slick-carousel-theme'), true)) {
         return $tag;
     }
     $async = str_replace("media='all'", "media='print' onload=\"this.media='all'\"", $tag);

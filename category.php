@@ -4,7 +4,7 @@
 
     <div class="container header-category">
         <div class="header-category__texto">
-            <h1 class=""><?php is_category('todos') ? print('Todos os nossos projetos') : single_cat_title(); ?></h1><!-- Nome da categoria -->
+            <h1 class=""><?php is_category('todos') ? print('Todos os nossos projetos') : single_cat_title(); ?></h1><?php /* Nome da categoria */ ?>
             <?php
             // Introdução da categoria (texto próprio em Posts → Categorias →
             // Descrição; senão o texto padrão do serviço em inc/seo.php).
@@ -54,9 +54,9 @@
     <section class="container">
         <?php if (have_posts()) {
             while (have_posts()) {
-                the_post(); ?><!-- Loop de posts -->
+                the_post(); ?><?php /* Loop de posts */ ?>
                 <div class="post">
-                    <!-- O card só tem imagem: o aria-label dá ao link um nome para leitores de tela. -->
+                    <?php /* O card só tem imagem: o aria-label dá ao link um nome para leitores de tela. */ ?>
                     <a href="<?php echo esc_url(get_permalink()); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
                         <?php
                         // "medium_large" (768px) + sizes: antes ia a imagem original
@@ -70,13 +70,22 @@
         } else { ?>
             <div class="container erro-404">
                 <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/404.svg" alt="">
-                <!-- <p> e não <h1>: a página já tem o H1 com o nome da categoria.
-                     Categoria vazia sai com noindex (inc/seo.php). -->
+                <?php /* <p> e não <h1>: a página já tem o H1 com o nome da categoria.
+                     Categoria vazia sai com noindex (inc/seo.php). */ ?>
                 <p class="erro-404__titulo">Ainda não publicamos projetos nesta categoria. Que tal ser o primeiro?</p>
             </div>
         <?php } ?>
     </section>
 </div>
+
+<?php
+// Nas categorias de serviço, abaixo do portfólio: o que entregamos, como
+// funciona e perguntas frequentes (a página passa a responder quem busca
+// pelo serviço, não só mostrar imagens). Só na primeira página da lista.
+if (!is_paged()) {
+    vergedigital_servico_detalhes(get_queried_object()->slug);
+}
+?>
 
 <div class="container orcar">
     <a href="<?php echo esc_url(vergedigital_whatsapp('Olá, Vergê! Vi os projetos de ' . single_cat_title('', false) . ' no site e quero orçar o meu.')); ?>" class="contato">quero orçar meu projeto

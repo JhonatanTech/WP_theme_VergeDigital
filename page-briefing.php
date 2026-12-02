@@ -35,8 +35,8 @@
             </div>
         <?php endif; ?>
 
-        <!-- toolname/tooldescription: WebMCP declarativo — agentes de IA podem
-             preencher o briefing como uma ferramenta, usando os rótulos dos campos. -->
+        <?php /* toolname/tooldescription: WebMCP declarativo — agentes de IA podem
+             preencher o briefing como uma ferramenta, usando os rótulos dos campos. */ ?>
         <form class="briefing__form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"
             toolname="enviar_briefing_site"
             tooldescription="Envia à Vergê Digital o briefing de um novo site: dados de contato, objetivos, público, páginas, conteúdo e referências de design. Os campos obrigatórios estão marcados como required.">

@@ -114,12 +114,9 @@ function vergedigital_briefing_headers()
 }
 add_action('template_redirect', 'vergedigital_briefing_headers');
 
-function vergedigital_briefing_sitemap_exclude($args, $post_type)
+// IDs da página de briefing (pelo template ou pelo slug): fora dos sitemaps.
+function vergedigital_briefing_ids()
 {
-    if ($post_type !== 'page') {
-        return $args;
-    }
-
     $ids = get_posts(array(
         'post_type' => 'page',
         'fields' => 'ids',
@@ -131,7 +128,16 @@ function vergedigital_briefing_sitemap_exclude($args, $post_type)
     if ($por_slug) {
         $ids[] = $por_slug->ID;
     }
+    return array_values(array_unique(array_map('intval', $ids)));
+}
 
+function vergedigital_briefing_sitemap_exclude($args, $post_type)
+{
+    if ($post_type !== 'page') {
+        return $args;
+    }
+
+    $ids = vergedigital_briefing_ids();
     if ($ids) {
         $args['post__not_in'] = array_merge(isset($args['post__not_in']) ? $args['post__not_in'] : array(), $ids);
     }

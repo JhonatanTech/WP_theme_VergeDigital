@@ -29,7 +29,7 @@
     <p class="copyright">© <?php echo date('Y'); ?> por VERGÊ DIGITAL</p>
 </footer>
 
-<!-- Footer WordPress -->
+<?php /* Footer WordPress */ ?>
 <?php wp_footer(); ?>
 
 <a href="<?php echo esc_url(vergedigital_whatsapp('Olá, Vergê! Estou navegando pelo site e gostaria de tirar uma dúvida.')); ?>" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp"><i class="icon-whatsapp"></i></a>

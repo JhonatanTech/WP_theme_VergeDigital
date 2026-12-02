@@ -15,7 +15,6 @@ $curauth = (isset($_GET['author_name'])) ? get_user_by('slug', $author_name) : g
     <p><strong>Bio: </strong> <?php echo $curauth->user_description; ?></p>
 </section>
 
-
 <div class="category">
     <h2>Posts:</h2>
     <div class="container">

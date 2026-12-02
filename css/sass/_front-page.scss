@@ -85,6 +85,14 @@
             --poster-color: transparent;
             pointer-events: auto;
 
+            // No celular o logo 3D ocupava a largura toda (~390px de altura)
+            // e empurrava o título e os botões para baixo da dobra.
+            @include mobile {
+                width: 60%;
+                max-width: 240px;
+                margin: 0 auto $space-3 auto;
+            }
+
             // Logo em SVG no lugar do 3D enquanto o model-viewer não carrega
             // (no celular, só na primeira interação — ver functions.php).
             > img {

@@ -453,14 +453,20 @@ function vergedigital_head_categoria()
         'breadcrumb'  => array('@id' => $url . '#breadcrumb'),
     );
 
+    $grafo = array(
+        $pagina,
+        vergedigital_schema_breadcrumb(array(array('Início', home_url('/')), array($nome, '')), $url),
+        vergedigital_schema_organizacao(),
+        vergedigital_schema_site(),
+    );
+    $servico = vergedigital_schema_servico($categoria->slug, $url);
+    if ($servico) {
+        $grafo[0]['mainEntity'] = array('@id' => $servico['@id']);
+        $grafo[] = $servico;
+    }
     $schema = array(
         '@context' => 'https://schema.org',
-        '@graph'   => array(
-            $pagina,
-            vergedigital_schema_breadcrumb(array(array('Início', home_url('/')), array($nome, '')), $url),
-            vergedigital_schema_organizacao(),
-            vergedigital_schema_site(),
-        ),
+        '@graph'   => $grafo,
     );
     echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . "</script>\n";
 }
@@ -504,8 +510,10 @@ function vergedigital_robots_txt($saida, $publico)
     if (false === stripos($saida, 'Disallow: /?s=')) {
         $saida = preg_replace('#(User-agent:\s*\*\s*\n)#i', "$1Disallow: /?s=\nDisallow: /search/\n", $saida, 1);
     }
+    // O Google XML Sitemaps escreve a própria linha "Sitemap:" logo depois
+    // deste filtro (ação do_robots); sem ele, a linha sai daqui.
     $sitemap = 'Sitemap: ' . home_url('/sitemap.xml');
-    if (false === stripos($saida, $sitemap)) {
+    if (!class_exists('GoogleSitemapGeneratorLoader') && false === stripos($saida, $sitemap)) {
         $saida .= "\n\n" . $sitemap;
     }
     return $saida . "\n";
@@ -603,3 +611,354 @@ function vergedigital_alt_imagens($conteudo)
     }, $conteudo);
 }
 add_filter('the_content', 'vergedigital_alt_imagens', 20);
+
+// ---------------------------------------------------------------------------
+// Detalhes do serviço nas categorias (o que entregamos, como funciona, FAQ)
+// ---------------------------------------------------------------------------
+
+// O que cada serviço entrega — baseado no que o próprio site já descreve.
+// Revise e ajuste à vontade: é texto de vitrine, não promessa contratual.
+function vergedigital_servico_entregas()
+{
+    return array(
+        'identidade-visual' => array(
+            'Logotipo e suas variações (horizontal, vertical, ícone)',
+            'Paleta de cores e tipografia da marca',
+            'Elementos gráficos de apoio (padrões, ícones, grafismos)',
+            'Diretrizes de uso da marca, para tudo sair padronizado',
+            'Aplicações em peças do dia a dia: cartão, redes sociais, papelaria',
+        ),
+        'editorial' => array(
+            'Projeto gráfico de livros, revistas, catálogos e apresentações',
+            'Capa, contracapa e lombada',
+            'Diagramação do miolo, com hierarquia de títulos e leitura confortável',
+            'Arquivos finais prontos para a gráfica ou para versão digital',
+        ),
+        'design-grafico' => array(
+            'Cartões de visita e papelaria',
+            'Apresentações comerciais e institucionais',
+            'Embalagens e rótulos',
+            'Peças para impressão ou digital, sempre dentro da identidade da marca',
+        ),
+        'sites' => array(
+            'Layout do site pensado para a sua marca e o seu público',
+            'Programação responsiva: funciona bem no celular, no tablet e no computador',
+            'Estrutura pensada para carregar rápido e ser encontrada no Google',
+            'Formulários e botões que levam o visitante a falar com você',
+        ),
+        'social-media' => array(
+            'Identidade visual para as redes sociais',
+            'Templates de posts, carrosséis e stories',
+            'Artes para campanhas e lançamentos',
+            'Materiais que mantêm o perfil consistente e reconhecível',
+        ),
+    );
+}
+
+function vergedigital_servico_detalhes($slug)
+{
+    $servicos = vergedigital_servicos();
+    $entregas = vergedigital_servico_entregas();
+    if (!isset($servicos[$slug], $entregas[$slug])) {
+        return;
+    }
+    $nome = $servicos[$slug]['nome'];
+    $objeto = array(
+        'identidade-visual' => 'uma identidade visual',
+        'sites'             => 'um site',
+    );
+    $passos = array(
+        array('Conversa', 'Você conta sobre a sua marca, o projeto e o que espera dele.'),
+        array('Proposta', 'Enviamos escopo, prazo e orçamento combinados com você.'),
+        array('Criação', 'Desenvolvemos o projeto, do conceito aos detalhes.'),
+        array('Ajustes', 'Você revisa e afinamos juntos até ficar do jeito certo.'),
+        array('Entrega', 'Você recebe os arquivos finais, prontos para usar.'),
+    );
+    $faq = array(
+        array(
+            'Quanto custa ' . (isset($objeto[$slug]) ? $objeto[$slug] : 'um projeto de ' . mb_strtolower($nome)) . '?',
+            'Depende do tamanho e do escopo do projeto. Conte o que você precisa pelo WhatsApp ou pelo formulário de contato e enviamos um orçamento personalizado.',
+        ),
+        array(
+            'Quanto tempo leva?',
+            'O prazo varia conforme o projeto e é definido na proposta, antes de começarmos — assim você sabe quando vai receber cada etapa.',
+        ),
+        array(
+            'Posso ver projetos parecidos com o meu?',
+            'Sim: os projetos acima são trabalhos reais da Vergê Digital. Você também encontra estudos de caso completos no nosso Behance.',
+        ),
+    );
+    ?>
+    <section class="container servico-detalhes" aria-labelledby="servico-detalhes-titulo">
+        <h2 id="servico-detalhes-titulo"><?php echo esc_html($nome); ?> na Vergê Digital</h2>
+
+        <div class="servico-detalhes__grade">
+            <div>
+                <h3>O que entregamos</h3>
+                <ul>
+                    <?php foreach ($entregas[$slug] as $item) : ?>
+                        <li><?php echo esc_html($item); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+            <div>
+                <h3>Como funciona</h3>
+                <ol>
+                    <?php foreach ($passos as $passo) : ?>
+                        <li><strong><?php echo esc_html($passo[0]); ?>:</strong> <?php echo esc_html($passo[1]); ?></li>
+                    <?php endforeach; ?>
+                </ol>
+            </div>
+        </div>
+
+        <h3>Perguntas frequentes</h3>
+        <div class="servico-detalhes__faq">
+            <?php foreach ($faq as $item) : ?>
+                <details>
+                    <summary><?php echo esc_html($item[0]); ?></summary>
+                    <p><?php echo esc_html($item[1]); ?></p>
+                </details>
+            <?php endforeach; ?>
+        </div>
+    </section>
+    <?php
+}
+
+// Nó "Service" do JSON-LD da categoria de serviço.
+function vergedigital_schema_servico($slug, $url)
+{
+    $servicos = vergedigital_servicos();
+    if (!isset($servicos[$slug])) {
+        return null;
+    }
+    return array(
+        '@type'       => 'Service',
+        '@id'         => $url . '#service',
+        'name'        => $servicos[$slug]['nome'],
+        'serviceType' => $servicos[$slug]['nome'],
+        'description' => $servicos[$slug]['descricao'],
+        'provider'    => array('@id' => home_url('/#organization')),
+        'areaServed'  => array('@type' => 'Country', 'name' => 'Brasil'),
+        'url'         => $url,
+    );
+}
+
+// ---------------------------------------------------------------------------
+// Conteúdo dos cases
+// ---------------------------------------------------------------------------
+
+// O tema já imprime o H1 do case (single.php): um H1 escrito dentro do
+// conteúdo vira H2, para a página ter um H1 só.
+function vergedigital_rebaixar_h1($conteudo)
+{
+    if (!is_singular('post') || !in_the_loop() || !is_main_query()) {
+        return $conteudo;
+    }
+    return preg_replace(array('/<h1(\s|>)/i', '/<\/h1>/i'), array('<h2$1', '</h2>'), $conteudo);
+}
+add_filter('the_content', 'vergedigital_rebaixar_h1', 9);
+
+// URL de um arquivo de /uploads → caminho no disco ('' se for de fora).
+function vergedigital_caminho_upload($url)
+{
+    $up = wp_get_upload_dir();
+    $url = preg_replace('#^https?:#', '', strtok((string) $url, '?'));
+    $base = preg_replace('#^https?:#', '', $up['baseurl']);
+    if (0 !== strpos($url, $base . '/')) {
+        return '';
+    }
+    return $up['basedir'] . rawurldecode(substr($url, strlen($base)));
+}
+
+// Imagens do conteúdo apontando para um tamanho que não existe mais no
+// servidor (404 em UBIQ_LOMBADAS-1024x654.png e titulo-1-1024x836.png):
+// troca pelo arquivo original e tira do srcset as versões que faltam.
+function vergedigital_imagem_sem_arquivo($tag, $contexto, $anexo_id)
+{
+    if (!preg_match('/\ssrc="([^"]+)"/', $tag, $src)) {
+        return $tag;
+    }
+    $caminho = vergedigital_caminho_upload($src[1]);
+    if ('' !== $caminho && !file_exists($caminho)) {
+        $original = $anexo_id ? (string) wp_get_attachment_url($anexo_id) : '';
+        if ('' === $original || !file_exists(vergedigital_caminho_upload($original))) {
+            $original = preg_replace('/-\d+x\d+(\.[a-z0-9]+)$/i', '$1', $src[1]);
+        }
+        $caminho_original = vergedigital_caminho_upload($original);
+        if ('' !== $caminho_original && file_exists($caminho_original)) {
+            $tag = str_replace($src[0], ' src="' . esc_url($original) . '"', $tag);
+        }
+    }
+
+    if (preg_match('/\ssrcset="([^"]+)"/', $tag, $srcset)) {
+        $validos = array();
+        foreach (explode(',', $srcset[1]) as $candidato) {
+            $partes = preg_split('/\s+/', trim($candidato));
+            $arquivo = vergedigital_caminho_upload($partes[0]);
+            if ('' === $arquivo || file_exists($arquivo)) {
+                $validos[] = trim($candidato);
+            }
+        }
+        $tag = $validos
+            ? str_replace($srcset[0], ' srcset="' . esc_attr(implode(', ', $validos)) . '"', $tag)
+            : preg_replace('/\s(srcset|sizes)="[^"]*"/', '', $tag);
+    }
+    return $tag;
+}
+add_filter('wp_content_img_tag', 'vergedigital_imagem_sem_arquivo', 20, 3);
+
+// Gera, aos poucos, os tamanhos de imagem que faltam (ex.: "medium_large"
+// das capas, sem o qual a home baixava o PNG original de 2–3 MB) e refaz os
+// que constam nos dados mas sumiram do disco. Roda no painel, um lote curto
+// por visita, até passar por toda a biblioteca; depois para sozinho. Os
+// novos tamanhos saem em WebP (vergedigital_webp_subsizes em functions.php).
+function vergedigital_regenerar_tamanhos()
+{
+    if (wp_doing_ajax() || !current_user_can('upload_files')) {
+        return;
+    }
+    $estado = get_option('vergedigital_regenerar_tamanhos', array('ultimo' => 0, 'fim' => false));
+    if (!empty($estado['fim'])) {
+        return;
+    }
+
+    require_once ABSPATH . 'wp-admin/includes/image.php';
+    $inicio = microtime(true);
+    $ids = get_posts(array(
+        'post_type'        => 'attachment',
+        'post_mime_type'   => array('image/jpeg', 'image/png', 'image/webp'),
+        'post_status'      => 'inherit',
+        'fields'           => 'ids',
+        'orderby'          => 'ID',
+        'order'            => 'ASC',
+        'posts_per_page'   => 20,
+        'suppress_filters' => false,
+        'vd_id_maior'      => (int) $estado['ultimo'],
+    ));
+
+    if (!$ids) {
+        $estado['fim'] = true;
+        update_option('vergedigital_regenerar_tamanhos', $estado, false);
+        return;
+    }
+
+    foreach ($ids as $id) {
+        if (microtime(true) - $inicio > 8) {
+            break;
+        }
+        $estado['ultimo'] = $id;
+        $arquivo = get_attached_file($id);
+        if (!$arquivo || !file_exists($arquivo)) {
+            continue;
+        }
+
+        $meta = wp_get_attachment_metadata($id);
+        if (is_array($meta) && !empty($meta['sizes'])) {
+            $pasta = dirname($arquivo);
+            $mudou = false;
+            foreach ($meta['sizes'] as $nome => $dados) {
+                if (empty($dados['file']) || !file_exists($pasta . '/' . $dados['file'])) {
+                    unset($meta['sizes'][$nome]);
+                    $mudou = true;
+                }
+            }
+            if ($mudou) {
+                wp_update_attachment_metadata($id, $meta);
+            }
+        }
+
+        if (wp_get_missing_image_subsizes($id)) {
+            wp_update_image_subsizes($id);
+        }
+    }
+    update_option('vergedigital_regenerar_tamanhos', $estado, false);
+}
+add_action('admin_init', 'vergedigital_regenerar_tamanhos');
+
+// Apoio ao lote acima: "ID maior que" para percorrer a biblioteca em partes.
+function vergedigital_where_id_maior($where, $query)
+{
+    $maior = (int) $query->get('vd_id_maior');
+    if ($maior > 0) {
+        global $wpdb;
+        $where .= $wpdb->prepare(" AND {$wpdb->posts}.ID > %d", $maior);
+    }
+    return $where;
+}
+add_filter('posts_where', 'vergedigital_where_id_maior', 10, 2);
+
+// ---------------------------------------------------------------------------
+// Plugin de sitemap (Google XML Sitemaps)
+// ---------------------------------------------------------------------------
+
+// Ajusta as opções do plugin pelo tema, sem depender do painel:
+// - sem sitemap.html (é HTML, não XML; aparecia no robots.txt e no sitemap)
+// - sitemap nativo do WordPress desligado (saía vazio)
+// - categorias incluídas (as vazias o próprio plugin ignora)
+// Se alguém salvar as configurações do plugin, estes valores são gravados.
+function vergedigital_opcoes_sitemap($opcoes)
+{
+    if (!is_array($opcoes)) {
+        return $opcoes;
+    }
+    $opcoes['sm_b_html'] = false;
+    $opcoes['sm_wp_sitemap_status'] = false;
+    $opcoes['sm_in_cats'] = true;
+    return $opcoes;
+}
+add_filter('option_sm_options', 'vergedigital_opcoes_sitemap');
+
+// Fora do sitemap: páginas com noindex (o /briefing/).
+function vergedigital_sitemap_excluir_posts($ids)
+{
+    $ids = is_array($ids) ? $ids : array();
+    return array_merge($ids, vergedigital_briefing_ids());
+}
+add_filter('sm_exclude_from_sitemap_by_post_ids', 'vergedigital_sitemap_excluir_posts');
+
+// Fora do sitemap: categorias que não são serviço nem o portfólio
+// ("Exibir na home", de uso interno, e "Sem categoria").
+function vergedigital_sitemap_excluir_termos($ids)
+{
+    $ids = is_array($ids) ? $ids : array();
+    $publicas = array_merge(array_keys(vergedigital_servicos()), array('todos'));
+    $todas = get_terms(array('taxonomy' => 'category', 'hide_empty' => false, 'fields' => 'id=>slug'));
+    if (!is_wp_error($todas)) {
+        foreach ($todas as $id => $slug) {
+            if (!in_array($slug, $publicas, true)) {
+                $ids[] = (int) $id;
+            }
+        }
+    }
+    return $ids;
+}
+add_filter('sm_exclude_from_sitemap_by_term_ids', 'vergedigital_sitemap_excluir_termos');
+
+// ---------------------------------------------------------------------------
+// llms.txt antigo do All in One SEO
+// ---------------------------------------------------------------------------
+
+// O AIOSEO (já desinstalado) deixou um llms.txt físico na raiz do site, com
+// texto de template ("The Irish Cafe") e páginas de teste. Arquivo físico é
+// servido antes do WordPress, então o llms.txt do tema nunca aparecia. Aqui
+// ele é renomeado (não apagado) para llms.txt.aioseo-antigo, uma única vez,
+// e só se for mesmo o do AIOSEO e o plugin não estiver ativo.
+function vergedigital_aposentar_llms_aioseo()
+{
+    if (defined('AIOSEO_VERSION') || get_option('vergedigital_llms_aioseo_verificado')) {
+        return;
+    }
+    $arquivo = ABSPATH . 'llms.txt';
+    if (is_file($arquivo)) {
+        $inicio = (string) file_get_contents($arquivo, false, null, 0, 300);
+        if (false === stripos($inicio, 'All in One SEO')) {
+            update_option('vergedigital_llms_aioseo_verificado', 1);
+            return;
+        }
+        if (!@rename($arquivo, ABSPATH . 'llms.txt.aioseo-antigo')) {
+            return; // sem permissão: tenta de novo na próxima visita
+        }
+    }
+    update_option('vergedigital_llms_aioseo_verificado', 1);
+}
+add_action('init', 'vergedigital_aposentar_llms_aioseo', 0);

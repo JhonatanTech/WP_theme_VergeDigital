@@ -12,7 +12,7 @@
 <section class="servicos">
     <div class="container">
         <h2 class="servicos__titulo">Nossos serviços</h2>
-        <!-- Cada card é um link para a categoria do serviço no portfólio. -->
+        <?php /* Cada card é um link para a categoria do serviço no portfólio. */ ?>
         <div class="servicos__grid">
 
             <a class="servico-box destaque" href="<?php echo esc_url(vergedigital_link_servico('identidade-visual')); ?>">
@@ -102,6 +102,5 @@
         </div>
     </div>
 </section>
-
 
 <?php get_footer(); ?>

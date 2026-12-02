@@ -216,3 +216,101 @@ div.category .header-category__texto {
     text-align: center;
     color: $text-color;
 }
+
+// Detalhes do serviço (abaixo do portfólio nas categorias de serviço).
+.servico-detalhes {
+    margin-top: $space-9;
+    margin-bottom: $space-7;
+
+    @include mobile {
+        margin-top: $space-7;
+    }
+
+    h2 {
+        margin-bottom: $space-6;
+    }
+
+    h3 {
+        font-size: 24px;
+        margin-bottom: $space-3;
+    }
+
+    &__grade {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $space-7;
+        margin-bottom: $space-7;
+
+        @include tablet {
+            grid-template-columns: 1fr;
+            gap: $space-5;
+        }
+    }
+
+    ul,
+    ol {
+        margin: 0;
+        padding-left: 1.2em;
+        list-style: disc;
+        color: $text-color;
+
+        li {
+            margin-bottom: $space-2;
+            line-height: 1.6;
+            // Um reset global zera o marcador do <li>; aqui ele volta.
+            list-style: inherit;
+        }
+
+        &:is(ol) {
+            list-style: decimal;
+        }
+
+        li::marker {
+            color: $color-primary;
+        }
+    }
+
+    &__faq {
+        max-width: 860px;
+
+        details {
+            border-bottom: 1px solid $color-gray-dark;
+            padding: $space-3 0;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: $text-color;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            gap: $space-3;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+
+            // "+" vira "−" quando a pergunta está aberta.
+            &::after {
+                content: '+';
+                color: $color-primary;
+                font-weight: 400;
+            }
+
+            &:focus-visible {
+                outline: 2px solid $color-primary;
+                outline-offset: 4px;
+            }
+        }
+
+        details[open] summary::after {
+            content: '−';
+        }
+
+        p {
+            margin: $space-2 0 0;
+            color: $text-color-subtle;
+        }
+    }
+}

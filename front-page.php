@@ -9,8 +9,8 @@
                 <img slot="poster" src="<?php echo get_stylesheet_directory_uri(); ?>/img/logo.svg" alt="" width="70" height="70">
             </model-viewer>
 
-            <!-- H1 da home. A linha abaixo dele diz o que o estúdio faz e onde,
-                 para quem chega do Google (e para os buscadores). -->
+            <?php /* H1 da home. A linha abaixo dele diz o que o estúdio faz e onde,
+                 para quem chega do Google (e para os buscadores). */ ?>
             <h1 class="hero-titulo">Fazemos de tudo para<br> sua marca se <strong>destacar.</strong></h1>
             <p class="hero-descricao">Estúdio de design e programação em São Paulo: identidade visual, design editorial, sites e social media.</p>
             <div class="cta-group">
@@ -19,16 +19,14 @@
             </div>
         </div>
 
-        <!-- <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/moeda.svg" alt=""> -->
-
         <model-viewer class="desktop" src="<?php echo get_stylesheet_directory_uri(); ?>/img/logo.glb" alt="Logo da Vergê Digital em 3D" auto-rotate rotation-per-second="30deg" camera-controls disable-zoom interaction-prompt="none" loading="eager"></model-viewer>
     </div>
 </section>
 
 <section class="clientes">
     <div class="container">
-        <!-- <div> e não <ul>: o Slick embrulha os filhos em <div>s próprios,
-             e aí os <li> ficavam fora de uma lista (erro de acessibilidade). -->
+        <?php /* <div> e não <ul>: o Slick embrulha os filhos em <div>s próprios,
+             e aí os <li> ficavam fora de uma lista (erro de acessibilidade). */ ?>
         <div id="clientes" class="slick-clientes">
             <div class="cliente"><img src="<?php echo get_stylesheet_directory_uri(); ?>/img/adoletra.svg" alt="Adoletra" width="284" height="73"></div>
             <div class="cliente"><img src="<?php echo get_stylesheet_directory_uri(); ?>/img/meulivrodebolso.svg" alt="Meu Livro de Bolso" width="281" height="109"></div>
@@ -42,11 +40,6 @@
     </div>
 </section>
 
-<!-- <section class="faixa">
-    <img class="desktop" src="<?php echo get_stylesheet_directory_uri(); ?>/img/faixa.svg" alt="">
-    <img class="mobile" src="<?php echo get_stylesheet_directory_uri(); ?>/img/faixa-mobile.svg" alt="">
-</section> -->
-
 <section class="servicos" id="servicos">
     <div class="container">
         <div class="text">
@@ -54,8 +47,8 @@
             <p>Somos um estúdio formado por amigos criativos que se conheceram na faculdade e seguiram caminhos diferentes — mas que se complementam aqui na Vergê.</p>
             <strong>Do papel ao pixel, juntos transformamos ideias em realidade.</strong>
         </div>
-        <!-- <div> e não <ul>/<li>: no celular o Slick embrulha os cards em
-             <div>s próprios e a lista ficava inválida para leitores de tela. -->
+        <?php /* <div> e não <ul>/<li>: no celular o Slick embrulha os cards em
+             <div>s próprios e a lista ficava inválida para leitores de tela. */ ?>
         <div class="lista">
             <div class="servico servico-identidade-visual">
                 <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/identidade-320.webp" srcset="<?php echo get_stylesheet_directory_uri(); ?>/img/identidade-320.webp 320w, <?php echo get_stylesheet_directory_uri(); ?>/img/identidade.webp 700w" sizes="(max-width: 770px) calc(100vw - 112px), 160px" alt="" width="700" height="467" loading="lazy">
@@ -127,8 +120,8 @@
             <?php if (!empty($my_posts)) {
                 foreach ($my_posts as $p) { ?>
                     <div class="post">
-                        <!-- O título (.preview) só aparece no hover, com display: none, e
-                             leitores de tela ignoram texto escondido: o aria-label garante o nome. -->
+                        <?php /* O título (.preview) só aparece no hover, com display: none, e
+                             leitores de tela ignoram texto escondido: o aria-label garante o nome. */ ?>
                         <a href="<?php echo esc_url(get_permalink($p->ID)); ?>" aria-label="<?php echo esc_attr(get_the_title($p->ID)); ?>">
                             <?php
                             // Grade de 3 colunas (2 no tablet, 1 no celular): "medium_large"
@@ -138,16 +131,9 @@
                                 ? get_the_post_thumbnail($p->ID, 'medium_large', $thumb_attr)
                                 : '<img src="' . get_stylesheet_directory_uri() . '/img/thumbnail.jpg" alt="" width="1024" height="701" loading="lazy">'; ?>
                             <div class="preview">
-                                <!-- <p class="date">
-                                    <span class="material-icons-round">today</span>
-                                    <?php echo get_the_time('d/m/Y', $p->ID); ?>
-                                </p>
-                                <p class="date">
-                                    <span class="material-icons-round">person</span>
-                                    <?php echo get_the_author_meta('display_name', $p->post_author); ?>
-                                </p> -->
+
                                 <h3><?php echo esc_html(get_the_title($p->ID)); ?></h3>
-                                <!-- <p><?php echo $p->post_excerpt; ?></p> -->
+
                             </div>
                         </a>
                     </div>
@@ -182,13 +168,13 @@
         <div class="glass">
             <h3>CONTATO</h3>
 
-            <!--
+            <?php /*
                 Ao enviar, o script abaixo monta a mensagem com os campos e abre
                 o WhatsApp do estúdio (não há envio de e-mail no servidor).
                 toolname/tooldescription/toolparamdescription: WebMCP declarativo,
                 para agentes de IA usarem o formulário como uma ferramenta
                 (auditoria "Navegação agêntica" do Lighthouse).
-            -->
+            */ ?>
             <form id="contato-form" data-whatsapp="<?php echo esc_url(vergedigital_whatsapp()); ?>"
                 toolname="solicitar_orcamento"
                 tooldescription="Pede um orçamento à Vergê Digital, estúdio de design e programação. Monta uma mensagem com os dados informados e devolve o link do WhatsApp do estúdio com a mensagem pronta para envio.">

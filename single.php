@@ -78,4 +78,3 @@ $vd_relacionados = get_posts(array(
 
 <?php get_footer(); ?>
 
-<!-- <?php social_share_links(get_the_ID()); ?> -->
