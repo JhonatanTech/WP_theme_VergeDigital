@@ -481,7 +481,11 @@ add_action('wp_head', 'vergedigital_head_categoria', 2);
 function vergedigital_robots($robots)
 {
     $vazia = is_category() && !have_posts();
-    if (is_search() || $vazia) {
+    // Arquivos sem conteúdo próprio: tags, autor, datas e as categorias
+    // internas ("Exibir na home" e "Sem categoria").
+    $arquivo = is_tag() || is_author() || is_date()
+        || is_category(array('exibir-na-home', 'uncategorized'));
+    if (is_search() || $vazia || $arquivo) {
         unset($robots['index'], $robots['max-image-preview']);
         $robots['noindex'] = true;
         $robots['follow'] = true;
@@ -490,9 +494,77 @@ function vergedigital_robots($robots)
 }
 add_filter('wp_robots', 'vergedigital_robots', 30);
 
-// O sitemap nativo (/wp-sitemap.xml) saía vazio porque o plugin de sitemap
-// assume o lugar dele; o sitemap válido é o /sitemap.xml do plugin.
-add_filter('wp_sitemaps_enabled', '__return_false');
+// O plugin Google XML Sitemaps está instalado e ativo?
+function vergedigital_tem_plugin_sitemap()
+{
+    return class_exists('GoogleSitemapGeneratorLoader');
+}
+
+// URL do sitemap válido: o /sitemap.xml do plugin, ou o nativo do WordPress
+// (/wp-sitemap.xml) quando o plugin não estiver ativo.
+function vergedigital_url_sitemap()
+{
+    return home_url(vergedigital_tem_plugin_sitemap() ? '/sitemap.xml' : '/wp-sitemap.xml');
+}
+
+// Com o plugin ativo, o sitemap nativo saía vazio (o plugin assume o lugar
+// dele): fica desligado. Sem o plugin, o nativo é o sitemap do site.
+function vergedigital_sitemap_nativo_ativo()
+{
+    return !vergedigital_tem_plugin_sitemap();
+}
+add_filter('wp_sitemaps_enabled', 'vergedigital_sitemap_nativo_ativo');
+
+// Sitemap nativo: sem a lista de usuários (não há páginas de autor públicas).
+function vergedigital_sitemap_sem_usuarios($provider, $nome)
+{
+    return 'users' === $nome ? false : $provider;
+}
+add_filter('wp_sitemaps_add_provider', 'vergedigital_sitemap_sem_usuarios', 10, 2);
+
+// Sitemap nativo: só categorias (tags e formatos de post ficam fora).
+function vergedigital_sitemap_taxonomias($taxonomias)
+{
+    return array_intersect_key($taxonomias, array('category' => true));
+}
+add_filter('wp_sitemaps_taxonomies', 'vergedigital_sitemap_taxonomias');
+
+// Sitemap nativo: só os serviços com projeto e o portfólio (Todos, que lista
+// todos os posts mesmo com contagem 0). Ficam fora as categorias internas e
+// as vazias, que têm noindex.
+function vergedigital_sitemap_categorias($args, $taxonomia)
+{
+    if ('category' !== $taxonomia) {
+        return $args;
+    }
+    $ids = array();
+    $termos = get_terms(array('taxonomy' => 'category', 'hide_empty' => false));
+    if (!is_wp_error($termos)) {
+        foreach ($termos as $termo) {
+            $servico = array_key_exists($termo->slug, vergedigital_servicos()) && (int) $termo->count > 0;
+            if ($servico || 'todos' === $termo->slug) {
+                $ids[] = (int) $termo->term_id;
+            }
+        }
+    }
+    $args['include'] = $ids ? $ids : array(0);
+    $args['hide_empty'] = false;
+    return $args;
+}
+add_filter('wp_sitemaps_taxonomies_query_args', 'vergedigital_sitemap_categorias', 10, 2);
+
+// Sitemap nativo: sem as páginas de briefing (têm noindex).
+function vergedigital_sitemap_sem_briefing($args, $tipo)
+{
+    if ('page' === $tipo) {
+        $args['post__not_in'] = array_merge(
+            isset($args['post__not_in']) ? (array) $args['post__not_in'] : array(),
+            vergedigital_briefing_ids()
+        );
+    }
+    return $args;
+}
+add_filter('wp_sitemaps_posts_query_args', 'vergedigital_sitemap_sem_briefing', 10, 2);
 
 // robots.txt (virtual, gerado pelo WordPress): só o sitemap válido, sem o
 // sitemap.html (que é HTML, não XML) e sem páginas de busca.
@@ -511,9 +583,10 @@ function vergedigital_robots_txt($saida, $publico)
         $saida = preg_replace('#(User-agent:\s*\*\s*\n)#i', "$1Disallow: /?s=\nDisallow: /search/\n", $saida, 1);
     }
     // O Google XML Sitemaps escreve a própria linha "Sitemap:" logo depois
-    // deste filtro (ação do_robots); sem ele, a linha sai daqui.
-    $sitemap = 'Sitemap: ' . home_url('/sitemap.xml');
-    if (!class_exists('GoogleSitemapGeneratorLoader') && false === stripos($saida, $sitemap)) {
+    // deste filtro (ação do_robots); sem ele, a linha do sitemap nativo sai
+    // daqui (a que o WordPress põe foi removida acima com as demais).
+    $sitemap = 'Sitemap: ' . vergedigital_url_sitemap();
+    if (!vergedigital_tem_plugin_sitemap() && false === stripos($saida, $sitemap)) {
         $saida .= "\n\n" . $sitemap;
     }
     return $saida . "\n";
@@ -567,6 +640,12 @@ function vergedigital_redirecionar_404()
         'servicos'  => home_url('/#servicos'),
         'sobre-2'   => home_url('/sobre/'),
     );
+    // Sem o plugin de sitemap, o endereço antigo (já enviado ao Search
+    // Console) leva ao sitemap nativo.
+    if (!vergedigital_tem_plugin_sitemap()) {
+        $mapa['sitemap.xml'] = vergedigital_url_sitemap();
+        $mapa['sitemap_index.xml'] = vergedigital_url_sitemap();
+    }
     foreach (array_keys(vergedigital_servicos()) as $slug) {
         $mapa[$slug] = home_url('/category/' . $slug . '/');
     }
