@@ -45,12 +45,29 @@ function vergedigital_model_viewer_deferred()
     }
     ?>
     <script>
-        window.addEventListener('load', function () {
-            var s = document.createElement('script');
-            s.type = 'module';
-            s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
-            document.head.appendChild(s);
-        });
+        (function () {
+            var carregado = false;
+            function carregar() {
+                if (carregado) return;
+                carregado = true;
+                var s = document.createElement('script');
+                s.type = 'module';
+                s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+                document.head.appendChild(s);
+            }
+
+            // No celular o model-viewer (Three.js) travava a CPU por ~0,5 s e
+            // derrubava o Total Blocking Time. Lá ele só carrega na primeira
+            // interação (toque, rolagem, tecla); até isso o logo em SVG
+            // (slot="poster" em front-page.php) ocupa o lugar do 3D.
+            if (window.matchMedia('(max-width: 770px)').matches) {
+                ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(function (evento) {
+                    window.addEventListener(evento, carregar, { once: true, passive: true });
+                });
+            } else {
+                window.addEventListener('load', carregar);
+            }
+        })();
     </script>
     <?php
 }
@@ -289,6 +306,78 @@ function vergedigital_ocultar_excluir_categoria($actions, $term)
 }
 add_filter('category_row_actions', 'vergedigital_ocultar_excluir_categoria', 10, 2);
 
+// A categoria Todos ("Projetos" no menu de categorias) lista todos os posts
+// publicados, mesmo os que não foram marcados nela.
+function vergedigital_todos_lista_tudo($query)
+{
+    if (is_admin() || !$query->is_main_query() || !$query->is_category('todos')) {
+        return;
+    }
+
+    // Guarda a categoria antes de soltar o filtro, para o título e o
+    // single_cat_title() continuarem mostrando "Todos".
+    $query->get_queried_object();
+    $query->set('category_name', '');
+    $query->set('cat', '');
+}
+add_action('pre_get_posts', 'vergedigital_todos_lista_tudo');
+
+// No menu do header, troca os links de categoria por um único "Projetos",
+// que leva para a categoria Todos.
+function vergedigital_menu_header_projetos($items, $args)
+{
+    if ('header' !== $args->theme_location) {
+        return $items;
+    }
+
+    $todos = get_category_by_slug('todos');
+    $menu  = array();
+    $removidos = array();
+    $projetos  = null;
+
+    foreach ($items as $item) {
+        $eh_categoria = 'taxonomy' === $item->type && 'category' === $item->object;
+
+        if ($eh_categoria || in_array((int) $item->menu_item_parent, $removidos, true)) {
+            $removidos[] = (int) $item->ID;
+
+            if ($todos && empty($projetos)) {
+                $projetos = clone $item;
+                $projetos->title            = 'Projetos';
+                $projetos->url              = get_category_link($todos);
+                $projetos->object_id        = $todos->term_id;
+                $projetos->menu_item_parent = 0;
+                $projetos->current          = is_category('todos');
+                $projetos->classes          = array_merge(
+                    array('menu-item', 'menu-item-type-taxonomy', 'menu-item-object-category'),
+                    $projetos->current ? array('current-menu-item') : array()
+                );
+            }
+            continue;
+        }
+
+        $menu[] = $item;
+    }
+
+    if (!$projetos) {
+        return $menu;
+    }
+
+    // Ordem do header: Home, Projetos, Sobre. Projetos entra logo depois da
+    // Home (ou no início, se a Home não estiver no menu).
+    $posicao = 0;
+    foreach ($menu as $i => $item) {
+        if (in_array('menu-item-home', (array) $item->classes, true)) {
+            $posicao = $i + 1;
+            break;
+        }
+    }
+    array_splice($menu, $posicao, 0, array($projetos));
+
+    return $menu;
+}
+add_filter('wp_nav_menu_objects', 'vergedigital_menu_header_projetos', 10, 2);
+
 // Monta o link do WhatsApp com uma mensagem pronta (já codificada para URL).
 // Use sempre com esc_url() no href: esc_url(vergedigital_whatsapp("Olá!"))
 function vergedigital_whatsapp($mensagem = '', $numero = '5511974554227')
@@ -391,3 +480,14 @@ function vergedigital_google_site_verification()
     echo '<meta name="google-site-verification" content="9Wmu1cVN03JUtRzwRJWCbT010LF0rLpfmqkrQWHYYNU">' . "\n";
 }
 add_action('wp_head', 'vergedigital_google_site_verification', 1);
+
+// /favicon.ico: quando a requisição chega ao WordPress e não há "Ícone do site"
+// no Personalizar, redireciona para o ícone do tema em vez do logo do WordPress.
+function vergedigital_favicon_ico()
+{
+    if (!has_site_icon()) {
+        wp_redirect(get_stylesheet_directory_uri() . '/img/favicon/favicon.ico', 301);
+        exit;
+    }
+}
+add_action('do_faviconico', 'vergedigital_favicon_ico', 5);

@@ -4,7 +4,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="<?php echo get_stylesheet_directory_uri(); ?>/img/logo.svg" />
+    <!-- Favicon: o Google só mostra ícones quadrados em múltiplos de 48px e
+         ignorava o SVG de 70px. Fundo preto para o verde não sumir no branco. -->
+    <?php $vd_icon = get_stylesheet_directory_uri() . '/img/favicon'; ?>
+    <link rel="icon" href="<?php echo $vd_icon; ?>/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="<?php echo $vd_icon; ?>/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="<?php echo $vd_icon; ?>/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="<?php echo $vd_icon; ?>/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo $vd_icon; ?>/apple-touch-icon.png" />
 
     <!-- Google fontes -->
     <!-- <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet"> -->
@@ -44,7 +51,7 @@
          esperar imagens e o 3D: esperar o "load" atrasava o LCP e o Speed
          Index no Lighthouse. Timeout de segurança de 2,5s. -->
     <div id="preloader" class="preloader" aria-hidden="true">
-        <img class="preloader__logo" src="<?php echo get_stylesheet_directory_uri(); ?>/img/logo.svg" alt="" width="70" height="70" fetchpriority="high">
+        <img class="preloader__logo" src="<?php echo get_stylesheet_directory_uri(); ?>/img/logo.svg" alt="" width="72" height="72" fetchpriority="high">
     </div>
     <script>
         (function () {

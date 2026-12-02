@@ -80,9 +80,19 @@
         // girar — sem isso o pointer-events:none do bloco geral bloquearia
         // o arrastar por completo.
         model-viewer {
+            display: block;
             aspect-ratio: 1;
             --poster-color: transparent;
             pointer-events: auto;
+
+            // Logo em SVG no lugar do 3D enquanto o model-viewer não carrega
+            // (no celular, só na primeira interação — ver functions.php).
+            > img {
+                display: block;
+                width: 50%;
+                height: auto;
+                margin: 25% auto;
+            }
 
             @include desktop {
                 cursor: grab;
@@ -251,7 +261,7 @@
                 display: flex !important;
                 justify-content: center;
                 align-items: center;
-                gap: $space-1;
+                gap: 0;
                 margin-top: $space-3;
                 padding: 0;
                 list-style: none;
@@ -269,16 +279,19 @@
                     transform: none;
                     transition: none;
 
+                    // Área de toque de 24x24px (mínimo pedido pelo Lighthouse
+                    // no mobile); a bolinha visual continua com 8px no centro.
                     button {
-                        width: 8px;
-                        height: 8px;
+                        width: 24px;
+                        height: 24px;
                         padding: 0;
 
                         &:before {
-                            width: 8px;
-                            height: 8px;
+                            width: 24px;
+                            height: 24px;
                             font-size: 8px;
-                            line-height: 8px;
+                            line-height: 24px;
+                            text-align: center;
                             color: rgba($text-color, 0.4);
                             opacity: 1;
                         }
