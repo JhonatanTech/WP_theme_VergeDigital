@@ -4,9 +4,9 @@
 <?php get_header(); ?>
 
 <div class="container sobre">
-    <h2>Um estúdio multifuncional com tudo que sua marca precisa para decolar.</h2>
-    <p>A Vergê Digital nasceu em 2025 para unir duas áreas complementares: design e programação. Nossa missão é transformar ideias em soluções visuais e digitais impactantes, fortalecendo marcas e negócios.</p>
-    <a href="<?php echo esc_url(vergedigital_whatsapp('Olá, Vergê! Conheci o estúdio pela página Sobre e quero saber mais sobre como vocês trabalham.')); ?>">Quero saber mais <span class="material-icons-round">arrow_outward</span></a>
+    <h1>Um estúdio multifuncional com tudo que sua marca precisa para decolar.</h1>
+    <p>A Vergê Digital é um estúdio de São Paulo que nasceu em 2025 para unir duas áreas complementares: design e programação. Nossa missão é transformar ideias em soluções visuais e digitais impactantes, fortalecendo marcas e negócios.</p>
+    <a href="<?php echo esc_url(vergedigital_whatsapp('Olá, Vergê! Conheci o estúdio pela página Sobre e quero saber mais sobre como vocês trabalham.')); ?>">Fale com a gente pelo WhatsApp <span class="material-icons-round">arrow_outward</span></a>
 </div>
 
 <section class="servicos">
@@ -15,7 +15,7 @@
         <!-- Cada card é um link para a categoria do serviço no portfólio. -->
         <div class="servicos__grid">
 
-            <a class="servico-box destaque" href="<?php echo esc_url(home_url('/category/identidade-visual/')); ?>">
+            <a class="servico-box destaque" href="<?php echo esc_url(vergedigital_link_servico('identidade-visual')); ?>">
                 <div class="servico-box__icone">
                     <img src="<?php echo get_template_directory_uri(); ?>/img/identidade.webp" alt="Identidade visual">
                 </div>
@@ -28,7 +28,7 @@
                 </div>
             </a>
 
-            <a class="servico-box" href="<?php echo esc_url(home_url('/category/design-grafico/')); ?>">
+            <a class="servico-box" href="<?php echo esc_url(vergedigital_link_servico('design-grafico')); ?>">
                 <div class="servico-box__icone">
                     <img src="<?php echo get_template_directory_uri(); ?>/img/grafico.webp" alt="Design gráfico">
                 </div>
@@ -41,7 +41,7 @@
                 </div>
             </a>
 
-            <a class="servico-box" href="<?php echo esc_url(home_url('/category/editorial/')); ?>">
+            <a class="servico-box" href="<?php echo esc_url(vergedigital_link_servico('editorial')); ?>">
                 <div class="servico-box__icone">
                     <img src="<?php echo get_template_directory_uri(); ?>/img/editorial.webp" alt="Design editorial">
                 </div>
@@ -54,7 +54,7 @@
                 </div>
             </a>
 
-            <a class="servico-box" href="<?php echo esc_url(home_url('/category/sites/')); ?>">
+            <a class="servico-box" href="<?php echo esc_url(vergedigital_link_servico('sites')); ?>">
                 <div class="servico-box__icone">
                     <img src="<?php echo get_template_directory_uri(); ?>/img/webdesign.webp" alt="Webdesign & Programação">
                 </div>
@@ -70,7 +70,7 @@
                 </div>
             </a>
 
-            <a class="servico-box" href="<?php echo esc_url(home_url('/category/social-media/')); ?>">
+            <a class="servico-box" href="<?php echo esc_url(vergedigital_link_servico('social-media')); ?>">
                 <div class="servico-box__icone">
                     <img src="<?php echo get_template_directory_uri(); ?>/img/socialmedia.webp" alt="Social media">
                 </div>

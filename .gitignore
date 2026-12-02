@@ -129,3 +129,8 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+# Relatórios de auditoria SEO (dados de crawl e capturas; não fazem parte do tema)
+*-audit/
+
+# Zip gerado pelo build.sh
+campos-seo.zip

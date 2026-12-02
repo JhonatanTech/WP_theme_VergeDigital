@@ -21,21 +21,29 @@
          nome do site no Google ("Home - Vergê DigitalVergê Digital"), porque
          o plugin de SEO já devolve o título completo pelo wp_title(). -->
 
-    <?php // Com o Yoast SEO ativo, ele já gera Open Graph e Twitter Cards: o tema não duplica.
-    if (!defined('WPSEO_VERSION')) : ?>
+    <?php // Com o Yoast SEO ativo, ou com o Campos SEO cuidando desta página
+    // (posts e páginas), eles já geram Open Graph e Twitter Cards: o tema não
+    // duplica. Nas categorias e quando nenhum dos dois atua, sai daqui.
+    if (!defined('WPSEO_VERSION') && !vergedigital_plugin_cuida_das_tags()) :
+        $vd_og_titulo = wp_get_document_title();
+        $vd_og_desc   = vergedigital_descricao();
+        $vd_og_imagem = vergedigital_og_imagem(); ?>
     <!-- Open Graph (Facebook e LinkedIn) -->
-    <meta property="og:title" content="<?php echo esc_attr(wp_get_document_title()); ?>" />
-    <meta property="og:description" content="<?php echo esc_attr(vergedigital_descricao()); ?>" />
-    <meta property="og:image" content="<?php echo esc_url(get_the_post_thumbnail_url(null, 'full')); ?>" />
-    <meta property="og:url" content="<?php echo esc_url(get_permalink()); ?>" />
+    <meta property="og:title" content="<?php echo esc_attr($vd_og_titulo); ?>" />
+    <meta property="og:description" content="<?php echo esc_attr($vd_og_desc); ?>" />
+    <meta property="og:image" content="<?php echo esc_url($vd_og_imagem); ?>" />
+    <meta property="og:url" content="<?php echo esc_url(vergedigital_url_atual()); ?>" />
     <meta property="og:type" content="<?php echo is_singular('post') ? 'article' : 'website'; ?>" />
-    <meta property="og:locale" content="pt_BR" />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="<?php echo esc_attr(wp_get_document_title()); ?>" />
-    <meta name="twitter:description" content="<?php echo esc_attr(vergedigital_descricao()); ?>" />
-    <meta name="twitter:image" content="<?php echo esc_url(get_the_post_thumbnail_url(null, 'full')); ?>" />
+    <meta name="twitter:title" content="<?php echo esc_attr($vd_og_titulo); ?>" />
+    <meta name="twitter:description" content="<?php echo esc_attr($vd_og_desc); ?>" />
+    <meta name="twitter:image" content="<?php echo esc_url($vd_og_imagem); ?>" />
+    <?php endif; ?>
+    <?php // O Campos SEO não imprime estas duas; o Yoast imprime.
+    if (!defined('WPSEO_VERSION')) : ?>
+    <meta property="og:locale" content="pt_BR" />
     <meta name="twitter:site" content="@vergedigital_" />
     <?php endif; ?>
 
@@ -88,7 +96,7 @@
             <div class="logo-menu-group">
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="logo-link">
                     <img class="logo" src="<?php echo get_stylesheet_directory_uri();  ?>/img/logo.svg"
-                        alt="Logo Verge Digital" width="70" height="70">
+                        alt="Vergê Digital – página inicial" width="70" height="70">
                 </a>
                 <!-- <button> (e não <span>): controle clicável precisa de papel e nome
                      na árvore de acessibilidade, para leitores de tela e agentes de IA. -->

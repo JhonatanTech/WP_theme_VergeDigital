@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Campos SEO
  * Description:       Caixa de campos de SEO no editor de posts (título, meta descrição, robots, schema, redes sociais e análise), no modelo do Yoast SEO.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Vergê Digital
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CSEO_VERSION', '1.0.0' );
+define( 'CSEO_VERSION', '1.1.0' );
 define( 'CSEO_FILE', __FILE__ );
 define( 'CSEO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CSEO_URL', plugin_dir_url( __FILE__ ) );

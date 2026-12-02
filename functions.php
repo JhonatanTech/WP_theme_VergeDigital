@@ -3,6 +3,7 @@
 add_theme_support('post-thumbnails');
 
 require_once get_template_directory() . '/inc/briefing.php';
+require_once get_template_directory() . '/inc/seo.php';
 
 function vergedigital_scripts()
 {
@@ -10,28 +11,33 @@ function vergedigital_scripts()
     wp_enqueue_style('animate-css', 'https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css', array(), '4.1.1');
 
     // jQuery no rodapé: no <head> ele bloqueava a renderização da página.
-    // Nenhum script antes do footer depende dele.
+    // Só é carregado na home (o único uso é o Slick); nas outras páginas ele
+    // custava ~220 ms de CPU no celular à toa. Se algum plugin depender dele,
+    // o WordPress ainda o carrega pela dependência, porque fica registrado.
     wp_deregister_script('jquery');
     wp_register_script('jquery', '//code.jquery.com/jquery-1.11.0.min.js', array(), '1.11.0', true);
-    wp_enqueue_script('jquery');
+    // jquery-migrate saiu: nenhum código do tema precisa dele. O nome continua
+    // registrado (vazio) para não quebrar plugin que o liste como dependência.
     wp_deregister_script('jquery-migrate');
-    wp_register_script('jquery-migrate', '//code.jquery.com/jquery-migrate-1.2.1.min.js', array('jquery'), '1.2.1', true);
-    wp_enqueue_script('jquery-migrate');
+    wp_register_script('jquery-migrate', false, array('jquery'), null, true);
 
     // Slick (carrossel de clientes/projetos) só existe na home — não precisa
     // pesar nas outras páginas. O <model-viewer> é carregado mais abaixo.
     if (is_front_page()) {
+        wp_enqueue_script('jquery');
         wp_enqueue_style('slick-carousel', 'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css', array(), '1.8.1');
         wp_enqueue_style('slick-carousel-theme', 'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css', array('slick-carousel'), '1.8.1');
         wp_enqueue_script('slick-carousel-js', 'https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js', array('jquery'), '1.9.0', true);
     }
 
-    // GSAP + plugins (100% grátis desde a v3.13) via CDN, só na home e no
-    // header/footer globais — anima hero, serviços, projetos, contato e footer.
-    wp_enqueue_script('gsap', 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js', array(), '3.13.0', true);
-    wp_enqueue_script('gsap-scrolltrigger', 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js', array('gsap'), '3.13.0', true);
-    wp_enqueue_script('gsap-splittext', 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js', array('gsap'), '3.13.0', true);
-    wp_enqueue_script('vergedigital-animations', get_stylesheet_directory_uri() . '/js/animations.js', array('gsap', 'gsap-scrolltrigger', 'gsap-splittext'), filemtime(get_stylesheet_directory() . '/js/animations.js'), true);
+    // GSAP + plugins (100% grátis desde a v3.13) via CDN — anima hero,
+    // serviços, projetos, contato e footer. "defer": baixam em paralelo e só
+    // rodam depois do HTML lido, sem disputar a CPU com a primeira pintura.
+    $defer = array('in_footer' => true, 'strategy' => 'defer');
+    wp_enqueue_script('gsap', 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js', array(), '3.13.0', $defer);
+    wp_enqueue_script('gsap-scrolltrigger', 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js', array('gsap'), '3.13.0', $defer);
+    wp_enqueue_script('gsap-splittext', 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js', array('gsap'), '3.13.0', $defer);
+    wp_enqueue_script('vergedigital-animations', get_stylesheet_directory_uri() . '/js/animations.js', array('gsap', 'gsap-scrolltrigger', 'gsap-splittext'), filemtime(get_stylesheet_directory() . '/js/animations.js'), $defer);
 }
 add_action('wp_enqueue_scripts', 'vergedigital_scripts');
 
@@ -169,15 +175,16 @@ function wordpress_pagination()
 // O WordPress gera o <title> (o header.php não monta mais o título na mão).
 add_theme_support('title-tag');
 
-// Título da home: "Vergê Digital – Design e Programação para Marcas que Querem
-// Decolar" em vez de "Home - Vergê Digital". Se um plugin de SEO definir o
-// título, ele tem prioridade (usa pre_get_document_title, que roda antes).
+// Título da home: "Vergê Digital – Estúdio de Design e Programação em São
+// Paulo" (59 caracteres, cabe inteiro no Google) em vez de "Home - Vergê
+// Digital". Se um plugin de SEO definir o título, ele tem prioridade (usa
+// pre_get_document_title, que roda antes).
 function vergedigital_titulo_home($partes)
 {
     if (is_front_page()) {
         $partes = array(
             'title'   => get_bloginfo('name'),
-            'tagline' => 'Design e Programação para Marcas que Querem Decolar',
+            'tagline' => 'Estúdio de Design e Programação em São Paulo',
         );
     }
     return $partes;
@@ -193,17 +200,7 @@ function vergedigital_descricao_home()
     return 'Vergê Digital: estúdio criativo que une design e programação. Identidade visual, sites, design editorial, gráfico e social media para sua marca decolar.';
 }
 
-// Descrição da página atual: a da home, o resumo do post/página ou um texto geral.
-function vergedigital_descricao()
-{
-    if (is_front_page()) {
-        return vergedigital_descricao_home();
-    }
-    if (is_singular() && has_excerpt()) {
-        return wp_strip_all_tags(get_the_excerpt());
-    }
-    return 'Um estúdio multifuncional que une design e programação para transformar ideias em soluções visuais e digitais. Fortaleça sua marca com a Vergê Digital.';
-}
+// A descrição das demais páginas (vergedigital_descricao) fica em inc/seo.php.
 
 // Com o Yoast: usa a descrição da home só se o campo "Meta descrição" da
 // página Home estiver vazio no Yoast — o que for preenchido lá tem prioridade.
@@ -224,10 +221,14 @@ function add_meta_tags()
         return;
     }
 
+    // Com o Campos SEO cuidando desta página, a description sai dele (já
+    // completada pelo tema em inc/seo.php) — aqui ela sairia duplicada.
     // og:description e twitter:description saem do header.php, com o mesmo texto.
-    echo '<meta name="description" content="' . esc_attr(vergedigital_descricao()) . '">';
-    echo '<meta name="keywords" content="Vergê Digital, Design gráfico, Identidade visual, Programação, Webdesign, Social media, Design editorial, Criação de sites, Branding, Estúdio criativo" />';
-    echo '<meta property="og:site_name" content="Vergê Digital" />';
+    // (A meta keywords saiu: o Google a ignora.)
+    if (!vergedigital_plugin_cuida_das_tags()) {
+        echo '<meta name="description" content="' . esc_attr(vergedigital_descricao()) . '">' . "\n";
+    }
+    echo '<meta property="og:site_name" content="Vergê Digital" />' . "\n";
 }
 add_action('wp_head', 'add_meta_tags');
 

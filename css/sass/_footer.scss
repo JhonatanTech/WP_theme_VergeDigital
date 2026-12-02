@@ -208,7 +208,12 @@ footer {
     // ScrollTrigger.refresh() (disparado em vários pontos da página)
     // re-renderiza esses tweens por cima de qualquer coisa que a gente
     // sete manualmente sem !important — só assim a classe vence sempre.
+    // No celular, menor e mais perto do canto, para não cobrir o texto.
     @include mobile {
+        right: 16px;
+        bottom: 16px;
+        padding: 6px;
+
         &.is-behind-hero {
             opacity: 0 !important;
             pointer-events: none !important;
@@ -223,6 +228,12 @@ footer {
         font-size: 30px;
         height: 40px;
         width: 40px;
+
+        @include mobile {
+            font-size: 26px;
+            height: 36px;
+            width: 36px;
+        }
     }
 
     &:hover{

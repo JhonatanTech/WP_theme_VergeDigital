@@ -18,7 +18,7 @@
                 </ul>
 
                 <p>E-mail: <a href="mailto:contato@vergedigital.com.br">contato@vergedigital.com.br</a></p>
-                <p><a href="tel:+5511967416661">+55 11 96741-6661</a></p>
+                <p><a href="tel:+5511974554227">+55 11 97455-4227</a></p>
                 <p class="footer-card__location">São Paulo, SP, Brasil</p>
             </div>
         </div>

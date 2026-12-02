@@ -124,15 +124,30 @@
                 }
             }
 
-            p {
+            // H1 da home: mesmo visual do antigo <p> (o tamanho padrão de h1
+            // seria enorme aqui).
+            .hero-titulo {
                 color: $text-color;
                 margin: 10px 0;
                 text-align: start;
                 text-transform: uppercase;
+                font-size: $text-base;
+                font-weight: normal;
+                line-height: 1.6;
 
                 strong {
                     color: $color-primary;
+                    font-size: inherit;
+                    font-weight: bold;
                 }
+            }
+
+            .hero-descricao {
+                color: $text-color-subtle;
+                margin: 0 0 $space-2;
+                max-width: 440px;
+                font-size: $text-small;
+                text-align: start;
             }
 
             a {

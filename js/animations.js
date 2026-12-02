@@ -159,7 +159,9 @@
 
         var coin = hero.querySelector('.content > model-viewer.desktop, .content > video.desktop, .content > img');
         var slogan = hero.querySelector('.slogan');
-        var paragraph = hero.querySelector('.text p');
+        // O título do hero agora é o H1 da home (.hero-titulo).
+        var paragraph = hero.querySelector('.text .hero-titulo');
+        var descricao = hero.querySelector('.text .hero-descricao');
         var ctas = hero.querySelectorAll('.cta-group a');
 
         var tl = gsap.timeline({ delay: 0.9 });
@@ -185,6 +187,10 @@
             }, '-=0.35');
         } else if (paragraph) {
             tl.from(paragraph, { opacity: 0, y: 16, duration: 0.5 }, '-=0.35');
+        }
+
+        if (descricao) {
+            tl.from(descricao, { opacity: 0, y: 12, duration: 0.5, ease: 'power2.out' }, '-=0.4');
         }
 
         if (ctas.length) {

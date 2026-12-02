@@ -3,7 +3,19 @@
 <div class="category">
 
     <div class="container header-category">
-        <h1 class=""><?php is_category('todos') ? print('Todos os nossos projetos') : single_cat_title(); ?></h1><!-- Nome da categoria -->
+        <div class="header-category__texto">
+            <h1 class=""><?php is_category('todos') ? print('Todos os nossos projetos') : single_cat_title(); ?></h1><!-- Nome da categoria -->
+            <?php
+            // Introdução da categoria (texto próprio em Posts → Categorias →
+            // Descrição; senão o texto padrão do serviço em inc/seo.php).
+            // Sem ela a página tinha só imagens e ~110 palavras de menu.
+            $vd_intro = trim(category_description());
+            if ('' === $vd_intro) {
+                $vd_intro = '<p>' . esc_html(vergedigital_descricao()) . '</p>';
+            }
+            ?>
+            <div class="category-intro"><?php echo wp_kses_post($vd_intro); ?></div>
+        </div>
 
         <div class="category-buttons">
             <?php
@@ -46,14 +58,21 @@
                 <div class="post">
                     <!-- O card só tem imagem: o aria-label dá ao link um nome para leitores de tela. -->
                     <a href="<?php echo esc_url(get_permalink()); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
-                        <?php echo get_the_post_thumbnail(get_the_ID(), 'full') ? get_the_post_thumbnail(get_the_ID(), 'full') : '<img src="' . get_stylesheet_directory_uri() . '/img/thumbnail.jpg" alt="" width="1024" height="701" loading="lazy">'; ?>
+                        <?php
+                        // "medium_large" (768px) + sizes: antes ia a imagem original
+                        // ("full"), com PNGs de 2–3 MB na grade.
+                        echo has_post_thumbnail()
+                            ? get_the_post_thumbnail(get_the_ID(), 'medium_large', array('sizes' => '(max-width: 770px) 100vw, (max-width: 900px) 50vw, 408px', 'alt' => ''))
+                            : '<img src="' . get_stylesheet_directory_uri() . '/img/thumbnail.jpg" alt="" width="1024" height="701" loading="lazy">'; ?>
                     </a>
                 </div>
             <?php }
         } else { ?>
             <div class="container erro-404">
-                <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/404.svg">
-                <h1>Ops! Conteúdo não encontrado nesta categoria.</h1>
+                <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/404.svg" alt="">
+                <!-- <p> e não <h1>: a página já tem o H1 com o nome da categoria.
+                     Categoria vazia sai com noindex (inc/seo.php). -->
+                <p class="erro-404__titulo">Ainda não publicamos projetos nesta categoria. Que tal ser o primeiro?</p>
             </div>
         <?php } ?>
     </section>

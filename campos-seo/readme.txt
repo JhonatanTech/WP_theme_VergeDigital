@@ -4,7 +4,7 @@ Tags: seo, meta description, open graph, schema, robots
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,10 @@ As notas são calculadas no servidor ao salvar. No editor de blocos, recarregue 
 Não. Esta versão cobre só posts, páginas e tipos de post públicos.
 
 == Changelog ==
+
+= 1.1.0 =
+* Filtro cseo_social_data para o tema completar descrição e imagem vazias.
+* O "name" do JSON-LD sai sem entidades HTML (&#8211;).
 
 = 1.0.0 =
 * Primeira versão.

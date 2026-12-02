@@ -9,9 +9,12 @@
                 <img slot="poster" src="<?php echo get_stylesheet_directory_uri(); ?>/img/logo.svg" alt="" width="70" height="70">
             </model-viewer>
 
-            <p>Fazemos de tudo para<br> sua marca se <strong>destacar.</strong></p>
+            <!-- H1 da home. A linha abaixo dele diz o que o estúdio faz e onde,
+                 para quem chega do Google (e para os buscadores). -->
+            <h1 class="hero-titulo">Fazemos de tudo para<br> sua marca se <strong>destacar.</strong></h1>
+            <p class="hero-descricao">Estúdio de design e programação em São Paulo: identidade visual, design editorial, sites e social media.</p>
             <div class="cta-group">
-                <a class="primary" href="https://vergedigital.com.br/category/todos/">Conheça nosso portfólio <span class="material-icons-round">arrow_outward</span></a>
+                <a class="primary" href="<?php echo esc_url(home_url('/category/todos/')); ?>">Conheça nosso portfólio <span class="material-icons-round">arrow_outward</span></a>
                 <a class="secundary" href="<?php echo esc_url(vergedigital_whatsapp('Olá, Vergê! Vim pelo site e gostaria de pedir um orçamento para a minha marca.')); ?>">Peça seu orçamento<span class="material-icons-round">arrow_outward</span></a>
             </div>
         </div>
@@ -59,7 +62,7 @@
                 <h3>Identidade<br>
                     visual</h3>
                 <p>O primeiro passo para a sua marca. Definimos todas as diretrizes para um reconhecimento visual sólido e memorável.</p>
-                <a href="<?php echo esc_url(home_url('/category/identidade-visual/')); ?>">Conhecer <span class="material-icons-round">
+                <a href="<?php echo esc_url(vergedigital_link_servico('identidade-visual')); ?>">Conhecer <span class="material-icons-round">
                         arrow_outward
                     </span></a>
             </div>
@@ -68,7 +71,7 @@
                 <h3>Design<br>
                     editorial</h3>
                 <p>Livros, revistas, catálogos e apresentações. Conteúdos visuais bem estruturados para encantar e informar.</p>
-                <a href="<?php echo esc_url(home_url('/category/editorial/')); ?>">Conhecer <span class="material-icons-round">
+                <a href="<?php echo esc_url(vergedigital_link_servico('editorial')); ?>">Conhecer <span class="material-icons-round">
                         arrow_outward
                     </span></a>
             </div>
@@ -77,7 +80,7 @@
                 <h3>Design<br>
                     gráfico</h3>
                 <p>Materiais visuais personalizados para impressão ou digital, trazendo identidade e profissionalismo à marca.</p>
-                <a href="<?php echo esc_url(home_url('/category/design-grafico/')); ?>">Conhecer <span class="material-icons-round">
+                <a href="<?php echo esc_url(vergedigital_link_servico('design-grafico')); ?>">Conhecer <span class="material-icons-round">
                         arrow_outward
                     </span></a>
             </div>
@@ -86,7 +89,7 @@
                 <h3>Webdesign &<br>
                     Programação</h3>
                 <p>Sites e plataformas funcionais, responsivas e impactantes para sua presença digital.</p>
-                <a href="<?php echo esc_url(home_url('/category/sites/')); ?>">Conhecer <span class="material-icons-round">
+                <a href="<?php echo esc_url(vergedigital_link_servico('sites')); ?>">Conhecer <span class="material-icons-round">
                         arrow_outward
                     </span></a>
             </div>
@@ -95,7 +98,7 @@
                 <h3>Design de<br>
                     Social media</h3>
                 <p>Criatividade estratégica para suas redes. Posts, templates e identidade digital para engajar seu público.</p>
-                <a href="<?php echo esc_url(home_url('/category/social-media/')); ?>">Conhecer <span class="material-icons-round">
+                <a href="<?php echo esc_url(vergedigital_link_servico('social-media')); ?>">Conhecer <span class="material-icons-round">
                         arrow_outward
                     </span></a>
             </div>
@@ -118,7 +121,7 @@
 
     <div class="container">
         <h2>Nossos projetos de <strong>sucesso</strong></h2>
-        <a href="https://vergedigital.com.br/category/todos/">ver mais <span class="material-icons-round">arrow_outward</span></a>
+        <a href="<?php echo esc_url(home_url('/category/todos/')); ?>">ver mais <span class="material-icons-round">arrow_outward</span></a>
 
         <div class="posts">
             <?php if (!empty($my_posts)) {

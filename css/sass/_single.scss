@@ -264,9 +264,17 @@ $leitura-largura: 720px;
             margin-bottom: $space-6;
         }
 
+        // h1 (título da página, antes um h2): mesmo visual.
+        h1,
         h2 {
             @include gradient-text;
+            font-size: $text-xxl;
+            font-weight: normal;
             margin: $space-9 auto $space-8 auto;
+
+            @include mobile {
+                font-size: $text-xl;
+            }
             max-width: 1000px;
             text-align: center;
 
@@ -576,4 +584,140 @@ $leitura-largura: 720px;
         filter: drop-shadow(0 0 15px $color-primary-glow);
     }
 
+}
+// Cabeçalho do case: serviço (link para a categoria) + título H1.
+.single .case-header {
+    max-width: 720px;
+    margin: $space-7 auto 0;
+    padding: 0 $space-3;
+
+    @include tablet {
+        margin-top: $space-5;
+        padding: 0;
+    }
+
+    &__servico {
+        display: inline-block;
+        margin-bottom: $space-2;
+        color: $color-primary;
+        font-size: $text-small;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        @include focus-ring;
+    }
+
+    &__titulo {
+        font-size: clamp(32px, 4vw, 52px);
+        line-height: 1.15;
+        font-weight: 500;
+    }
+}
+
+// O título agora fica no cabeçalho: o conteúdo começa mais perto dele.
+.single .case-header + .content {
+    padding-top: $space-5;
+}
+
+// Fim do case: chamada para orçamento + projetos relacionados.
+.single .case-footer {
+    padding-bottom: $space-9;
+
+    h2 {
+        font-size: clamp(24px, 2.6vw, 32px);
+        line-height: 1.25;
+    }
+
+    &__cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: $space-4;
+        padding: $space-6;
+        margin-bottom: $space-8;
+        border: 1px solid $color-gray-dark;
+        border-radius: 24px;
+
+        @include mobile {
+            padding: $space-4;
+        }
+
+        .primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 13px 24px;
+            font-weight: bold;
+            text-decoration: none;
+            @include glow-button;
+        }
+    }
+
+    &__titulo {
+        margin-bottom: $space-4;
+    }
+
+    &__lista {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $space-4;
+        margin-bottom: $space-5;
+
+        @include tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include mobile {
+            grid-template-columns: 1fr;
+        }
+
+        a {
+            display: block;
+            color: $text-color;
+            text-decoration: none;
+
+            img {
+                display: block;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 3 / 2;
+                object-fit: cover;
+                border-radius: 16px;
+                margin-bottom: $space-2;
+                transition: transform 0.25s ease;
+            }
+
+            span {
+                font-weight: 600;
+            }
+
+            &:hover img {
+                transform: scale(1.02);
+            }
+
+            @include focus-ring;
+        }
+    }
+
+    &__todos {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        color: $color-primary;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        @include focus-ring;
+    }
 }

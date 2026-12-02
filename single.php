@@ -20,8 +20,60 @@ function social_share_links($post_id) {
 
 <?php get_header(); ?>
 
+<?php
+// Entra no loop (in_the_loop() = true): filtros do conteúdo, como o alt
+// automático das imagens em inc/seo.php, dependem disso.
+the_post();
+
+// Título (H1) do case vem do tema — antes só o conteúdo era impresso e 7 de 8
+// cases ficavam sem nenhum título. Se o conteúdo também tiver um H1, troque-o
+// por H2 no editor.
+$vd_servico = vergedigital_servico_do_post();
+$vd_servico_nome = $vd_servico ? vergedigital_servicos()[$vd_servico->slug]['nome'] : '';
+?>
 <section class="container">
-    <div class="content"><?php echo the_content(); ?></div>
+    <header class="case-header">
+        <?php if ($vd_servico) : ?>
+            <a class="case-header__servico" href="<?php echo esc_url(get_category_link($vd_servico)); ?>"><?php echo esc_html($vd_servico_nome); ?></a>
+        <?php endif; ?>
+        <h1 class="case-header__titulo"><?php the_title(); ?></h1>
+    </header>
+
+    <div class="content"><?php the_content(); ?></div>
+</section>
+
+<?php
+// Fim do case: chamada para orçamento e outros projetos do mesmo serviço
+// (links internos entre cases e para a página do serviço).
+$vd_relacionados = get_posts(array(
+    'numberposts'  => 3,
+    'post__not_in' => array(get_the_ID()),
+    'cat'          => $vd_servico ? $vd_servico->term_id : 0,
+    'meta_key'     => '_thumbnail_id',
+));
+?>
+<section class="container case-footer">
+    <div class="case-footer__cta">
+        <h2>Quer um projeto assim para a sua marca?</h2>
+        <a class="primary" href="<?php echo esc_url(vergedigital_whatsapp('Olá, Vergê! Vi o projeto "' . get_the_title() . '" no site e quero orçar o meu.')); ?>" target="_blank" rel="noopener noreferrer">Peça seu orçamento <span class="material-icons-round">arrow_outward</span></a>
+    </div>
+
+    <?php if ($vd_relacionados) : ?>
+        <h2 class="case-footer__titulo"><?php echo $vd_servico ? 'Mais projetos de ' . esc_html(mb_strtolower($vd_servico_nome)) : 'Outros projetos'; ?></h2>
+        <div class="case-footer__lista">
+            <?php foreach ($vd_relacionados as $vd_rel) : ?>
+                <a href="<?php echo esc_url(get_permalink($vd_rel)); ?>">
+                    <?php echo get_the_post_thumbnail($vd_rel, 'medium_large', array('sizes' => '(max-width: 770px) 100vw, 408px', 'loading' => 'lazy', 'alt' => '')); ?>
+                    <span><?php echo esc_html(get_the_title($vd_rel)); ?></span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
+    <a class="case-footer__todos" href="<?php echo esc_url($vd_servico ? get_category_link($vd_servico) : home_url('/category/todos/')); ?>">
+        <?php echo $vd_servico ? 'Ver todos os projetos de ' . esc_html(mb_strtolower($vd_servico_nome)) : 'Ver todos os projetos'; ?>
+        <span class="material-icons-round">arrow_outward</span>
+    </a>
 </section>
 
 <?php get_footer(); ?>

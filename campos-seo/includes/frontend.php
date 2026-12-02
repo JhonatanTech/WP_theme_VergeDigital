@@ -209,7 +209,7 @@ function cseo_social_data( $post ) {
 	$tw_desc  = cseo_replace_vars( cseo_get( $post->ID, 'twitter-description' ), $post );
 	$tw_image = cseo_get( $post->ID, 'twitter-image' );
 
-	return array(
+	$data = array(
 		'url'      => (string) wp_get_canonical_url( $post ),
 		'title'    => $seo_title,
 		'desc'     => $metadesc,
@@ -221,6 +221,14 @@ function cseo_social_data( $post ) {
 		'tw_desc'  => '' !== $tw_desc ? $tw_desc : $og_desc,
 		'tw_image' => '' !== $tw_image ? $tw_image : $og_image,
 	);
+
+	/**
+	 * Permite ao tema completar o que ficou vazio (descrição, imagem padrão etc.).
+	 *
+	 * @param array   $data Valores sociais e de schema.
+	 * @param WP_Post $post Post.
+	 */
+	return (array) apply_filters( 'cseo_social_data', $data, $post );
 }
 
 /**
@@ -243,7 +251,8 @@ function cseo_schema_graph( $post, $data ) {
 		'@type'         => $page_type,
 		'@id'           => $page_id,
 		'url'           => $url,
-		'name'          => wp_get_document_title(),
+		// wp_get_document_title() devolve entidades HTML (&#8211;); no JSON-LD vão como texto.
+		'name'          => html_entity_decode( wp_get_document_title(), ENT_QUOTES, 'UTF-8' ),
 		'inLanguage'    => get_bloginfo( 'language' ),
 		'datePublished' => get_post_time( 'c', true, $post ),
 		'dateModified'  => get_post_modified_time( 'c', true, $post ),

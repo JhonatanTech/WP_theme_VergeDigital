@@ -1,8 +1,13 @@
+# Referência do robots.txt do site. Este arquivo NÃO é servido: o
+# vergedigital.com.br/robots.txt é gerado pelo WordPress (filtro robots_txt
+# em inc/seo.php). Se um dia for preciso um arquivo físico na raiz do site,
+# use este conteúdo. Nunca bloqueie /wp-content/ nem /wp-includes/: o
+# Google precisa de CSS, JS e imagens para renderizar as páginas.
+
 User-agent: *
-Disallow: /feed/
-Disallow: /trackback/
+Disallow: /?s=
+Disallow: /search/
 Disallow: /wp-admin/
-Disallow: /wp-content/
-Disallow: /wp-includes/
-Disallow: /xmlrpc.php
-Disallow: /wp-
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://vergedigital.com.br/sitemap.xml
