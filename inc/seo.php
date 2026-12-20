@@ -708,6 +708,24 @@ add_filter('the_content', 'vergedigital_alt_imagens', 20);
 // um MP4 com o mesmo nome (00.gif → 00.mp4), a imagem é trocada por um
 // <video> que roda sozinho, em loop e sem som, como o GIF. Sem o MP4, o GIF
 // continua como está. Basta subir o MP4 em Mídia → Adicionar novo.
+// URL do MP4 com esse nome de arquivo na biblioteca de mídia ('' se não há).
+function vergedigital_mp4_da_biblioteca($arquivo)
+{
+    global $wpdb;
+    $chave = 'vd_mp4_' . md5($arquivo);
+    $url = get_transient($chave);
+    if (false === $url) {
+        $id = (int) $wpdb->get_var($wpdb->prepare(
+            "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND (meta_value = %s OR meta_value LIKE %s) ORDER BY post_id DESC LIMIT 1",
+            $arquivo,
+            '%/' . $wpdb->esc_like($arquivo)
+        ));
+        $url = $id ? (string) wp_get_attachment_url($id) : '';
+        set_transient($chave, $url, '' === $url ? 10 * MINUTE_IN_SECONDS : DAY_IN_SECONDS);
+    }
+    return $url;
+}
+
 function vergedigital_gif_para_video($conteudo)
 {
     if (!is_singular('post') || !in_the_loop() || !is_main_query() || false === stripos($conteudo, '.gif')) {
@@ -724,7 +742,12 @@ function vergedigital_gif_para_video($conteudo)
         $mp4 = preg_replace('/\.gif$/i', '.mp4', $gif);
         $caminho = vergedigital_caminho_upload($mp4);
         if ('' === $caminho || !file_exists($caminho)) {
-            return $tag;
+            // O WordPress grava o upload na pasta do mês em que ele foi
+            // feito: procura o MP4 de mesmo nome em qualquer pasta da biblioteca.
+            $mp4 = vergedigital_mp4_da_biblioteca(basename($mp4));
+            if ('' === $mp4) {
+                return $tag;
+            }
         }
 
         $atributos = '';
