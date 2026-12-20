@@ -597,6 +597,15 @@ add_filter('robots_txt', 'vergedigital_robots_txt', 100, 2);
 remove_action('wp_head', 'feed_links', 2);
 remove_action('wp_head', 'feed_links_extra', 3);
 
+// Mais links do <head> que o site não usa: oEmbed (incorporação por outros
+// sites), RSD (edição remota via XML-RPC), link curto e versão do WordPress.
+// A API REST continua funcionando; só o aviso dela some do <head>.
+remove_action('wp_head', 'wp_oembed_add_discovery_links');
+remove_action('wp_head', 'rsd_link');
+remove_action('wp_head', 'wp_shortlink_wp_head', 10);
+remove_action('wp_head', 'rest_output_link_wp_head', 10);
+remove_action('wp_head', 'wp_generator');
+
 // ---------------------------------------------------------------------------
 // Cabeçalhos HTTP
 // ---------------------------------------------------------------------------
