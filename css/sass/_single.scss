@@ -115,7 +115,9 @@ $leitura-largura: 720px;
         }
     }
 
-    img {
+    // video: o GIF animado trocado por MP4 (vergedigital_gif_para_video).
+    img,
+    video {
         display: block;
         max-width: 100%;
         height: auto;

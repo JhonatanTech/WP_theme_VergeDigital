@@ -694,6 +694,51 @@ function vergedigital_alt_imagens($conteudo)
 }
 add_filter('the_content', 'vergedigital_alt_imagens', 20);
 
+// GIF animado → vídeo: um GIF de 6 MB (00.gif, no case Siqueira Lima) pesa
+// ~94% mais que o mesmo trecho em MP4. Se existir, na mesma pasta do GIF,
+// um MP4 com o mesmo nome (00.gif → 00.mp4), a imagem é trocada por um
+// <video> que roda sozinho, em loop e sem som, como o GIF. Sem o MP4, o GIF
+// continua como está. Basta subir o MP4 em Mídia → Adicionar novo.
+function vergedigital_gif_para_video($conteudo)
+{
+    if (!is_singular('post') || !in_the_loop() || !is_main_query() || false === stripos($conteudo, '.gif')) {
+        return $conteudo;
+    }
+
+    return preg_replace_callback('/<img\b[^>]*>/i', function ($m) {
+        $tag = $m[0];
+        if (!preg_match('/\ssrc="([^"]+\.gif)(?:\?[^"]*)?"/i', $tag, $src)) {
+            return $tag;
+        }
+        // Versões redimensionadas (nome-1024x654.gif) usam o MP4 do original.
+        $gif = preg_replace('/-\d+x\d+(\.gif)$/i', '$1', $src[1]);
+        $mp4 = preg_replace('/\.gif$/i', '.mp4', $gif);
+        $caminho = vergedigital_caminho_upload($mp4);
+        if ('' === $caminho || !file_exists($caminho)) {
+            return $tag;
+        }
+
+        $atributos = '';
+        foreach (array('width', 'height') as $nome) {
+            if (preg_match('/\s' . $nome . '="(\d+)"/i', $tag, $v)) {
+                $atributos .= ' ' . $nome . '="' . (int) $v[1] . '"';
+            }
+        }
+        if (preg_match('/\sclass="([^"]*)"/i', $tag, $v)) {
+            $atributos .= ' class="' . esc_attr($v[1]) . '"';
+        }
+        if (preg_match('/\sstyle="([^"]*)"/i', $tag, $v)) {
+            $atributos .= ' style="' . esc_attr($v[1]) . '"';
+        }
+        $alt = preg_match('/\salt="([^"]*)"/i', $tag, $v) ? html_entity_decode($v[1], ENT_QUOTES, 'UTF-8') : '';
+        $acessivel = '' !== $alt ? ' role="img" aria-label="' . esc_attr($alt) . '"' : ' aria-hidden="true"';
+
+        return '<video src="' . esc_url($mp4) . '"' . $atributos . $acessivel
+            . ' autoplay loop muted playsinline preload="metadata" disablepictureinpicture></video>';
+    }, $conteudo);
+}
+add_filter('the_content', 'vergedigital_gif_para_video', 21);
+
 // ---------------------------------------------------------------------------
 // Detalhes do serviço nas categorias (o que entregamos, como funciona, FAQ)
 // ---------------------------------------------------------------------------
