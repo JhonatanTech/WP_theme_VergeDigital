@@ -235,6 +235,17 @@ div.category .header-category__texto {
         margin-bottom: $space-3;
     }
 
+    &__intro {
+        max-width: 860px;
+        margin-bottom: $space-7;
+
+        p {
+            color: $text-color;
+            line-height: 1.7;
+            margin-bottom: $space-3;
+        }
+    }
+
     &__grade {
         display: grid;
         grid-template-columns: 1fr 1fr;

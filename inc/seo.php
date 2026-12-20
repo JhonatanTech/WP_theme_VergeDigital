@@ -649,6 +649,9 @@ function vergedigital_redirecionar_404()
     foreach (array_keys(vergedigital_servicos()) as $slug) {
         $mapa[$slug] = home_url('/category/' . $slug . '/');
     }
+    // Nomes de serviço que as pessoas digitam e que não são o slug da categoria.
+    $mapa['criacao-de-sites']  = home_url('/category/sites/');
+    $mapa['design-editorial']  = home_url('/category/editorial/');
 
     if (isset($mapa[$caminho])) {
         wp_safe_redirect($mapa[$caminho], 301);
@@ -734,6 +737,125 @@ function vergedigital_servico_entregas()
     );
 }
 
+// Texto de apoio de cada serviço (introdução, para quem é, o que influencia
+// prazo e orçamento e perguntas extras). Não traz preço nem prazo: eles só
+// entram aqui quando forem definidos (marque com "A PREENCHER" e revise).
+function vergedigital_servico_textos()
+{
+    return array(
+        'identidade-visual' => array(
+            'intro' => array(
+                'A identidade visual é o conjunto de elementos que faz as pessoas reconhecerem a sua marca antes mesmo de ler o nome: logotipo, cores, tipografia, grafismos e o jeito de aplicar tudo isso. Quando ela é bem pensada, o negócio passa a parecer o mesmo no Instagram, no cartão de visita, na embalagem e no site.',
+                'Na Vergê Digital, o projeto começa pela conversa, não pelo desenho. Entendemos o que a marca faz, para quem fala e como quer ser vista, e só então partimos para a criação. O resultado é uma identidade com motivo para cada escolha, e não só um logo bonito.',
+            ),
+            'para_quem' => array(
+                'Quem está abrindo um negócio e quer começar com uma marca profissional.',
+                'Quem já tem logo, mas ele não funciona em todos os lugares ou não reflete mais o negócio.',
+                'Profissionais autônomos, artistas e criadores que querem uma imagem própria e consistente.',
+                'Empresas que precisam padronizar materiais feitos por pessoas diferentes.',
+            ),
+            'influencia' => array(
+                'Se é uma marca nova ou a renovação de uma que já existe.',
+                'Quantas aplicações entram no projeto (papelaria, redes sociais, embalagens, sinalização).',
+                'Se o projeto inclui um manual de marca completo ou só as diretrizes essenciais.',
+                'O tempo que a sua equipe leva para dar retorno em cada etapa.',
+            ),
+            'faq' => array(
+                array('O que vem no projeto de identidade visual?', 'Logotipo e variações, paleta de cores, tipografia, elementos de apoio e diretrizes de uso. O que entra exatamente é combinado na proposta, conforme o que a sua marca precisa.'),
+                array('Posso renovar um logo que já tenho?', 'Pode. Fazemos desde a atualização de uma marca existente, mantendo o que já é reconhecido, até a criação de uma identidade do zero.'),
+            ),
+        ),
+        'editorial' => array(
+            'intro' => array(
+                'Design editorial é o trabalho de transformar conteúdo em leitura: a capa que convida a abrir o livro, a hierarquia de títulos que guia o olhar, a mancha de texto que cansa menos, as imagens no lugar certo. Vale para livros, revistas, catálogos, e-books, relatórios e apresentações.',
+                'Na Vergê Digital, cuidamos do projeto gráfico e da diagramação, e entregamos os arquivos já preparados para a gráfica ou para a versão digital. Também ajudamos a decidir formato, papel e acabamento quando o material vai para impressão.',
+            ),
+            'para_quem' => array(
+                'Autores e autoras que vão lançar um livro, por editora ou de forma independente.',
+                'Editoras e selos que precisam de capa e miolo com acabamento profissional.',
+                'Empresas com catálogos, relatórios e apresentações extensas.',
+                'Artistas e instituições com portfólios, revistas ou materiais de exposição.',
+            ),
+            'influencia' => array(
+                'Número de páginas e complexidade do miolo (imagens, tabelas, notas, boxes).',
+                'Se o texto chega revisado e se há material visual pronto ou para criar.',
+                'Formato, papel e acabamento, quando o material vai para impressão.',
+                'Quantidade de rodadas de revisão e o prazo para o retorno de cada uma.',
+            ),
+            'faq' => array(
+                array('Vocês fazem só a capa ou também o miolo?', 'As duas coisas, juntas ou separadas. A capa e o miolo conversam entre si, por isso recomendamos o projeto completo, mas aceitamos só a parte de que você precisa.'),
+                array('Os arquivos saem prontos para a gráfica?', 'Sim. Entregamos o arquivo preparado para impressão e, se o projeto pedir, a versão digital (PDF ou e-book).'),
+            ),
+        ),
+        'design-grafico' => array(
+            'intro' => array(
+                'Design gráfico é o dia a dia visual de uma marca: o cartão que você entrega, a apresentação que manda para um cliente, a embalagem que chega na casa de alguém, o folder, o cartaz, o convite. São as peças em que a identidade aparece de verdade.',
+                'Criamos esses materiais seguindo a identidade que você já tem. Se ela ainda não existe, podemos criá-la primeiro, para que cada peça nova reforce a anterior em vez de parecer de outra marca.',
+            ),
+            'para_quem' => array(
+                'Negócios que já têm identidade visual e precisam de materiais profissionais.',
+                'Quem vai participar de um evento, feira ou lançamento e precisa de peças para a ocasião.',
+                'Empresas que vendem produtos e querem embalagens e rótulos com personalidade.',
+                'Quem precisa de uma apresentação comercial clara e bem desenhada.',
+            ),
+            'influencia' => array(
+                'Quantas peças fazem parte do pedido e se formam uma série.',
+                'Se a identidade visual já está pronta ou se precisa ser definida antes.',
+                'Tipo de material: impresso (com especificações da gráfica) ou digital.',
+                'Se há textos e imagens prontos ou se eles também precisam ser produzidos.',
+            ),
+            'faq' => array(
+                array('Preciso ter identidade visual para pedir peças gráficas?', 'Não. Se ainda não existe, começamos por ela ou criamos um conjunto básico, para que as peças tenham uma base comum.'),
+                array('Vocês acompanham a impressão?', 'Entregamos o arquivo com as especificações da gráfica e orientamos na escolha de papel e acabamento. A produção fica com a gráfica que você escolher.'),
+            ),
+        ),
+        'sites' => array(
+            'intro' => array(
+                'Um site é a sede digital da sua marca: onde as pessoas confirmam que você existe, entendem o que você faz e decidem entrar em contato. Por isso ele precisa ser claro, rápido no celular e fácil de manter.',
+                'A Vergê Digital une design e programação no mesmo estúdio. A mesma equipe que desenha o layout cuida do código, o que evita o descompasso entre o que foi projetado e o que vai ao ar. Cuidamos também da estrutura que ajuda o site a ser encontrado no Google.',
+            ),
+            'para_quem' => array(
+                'Quem ainda não tem site e quer uma presença profissional na internet.',
+                'Quem tem um site antigo, lento ou difícil de usar no celular.',
+                'Profissionais e estúdios que precisam de um portfólio bem apresentado.',
+                'Empresas que querem levar o visitante a pedir um orçamento ou chamar no WhatsApp.',
+            ),
+            'influencia' => array(
+                'Quantas páginas e seções o site terá, e se o conteúdo já está escrito.',
+                'Funções específicas: portfólio, blog, formulários, integrações, área de clientes.',
+                'Se haverá identidade visual nova ou o site seguirá a que já existe.',
+                'Se é um site novo ou a migração de um que já existe, com seus endereços e conteúdos.',
+            ),
+            'faq' => array(
+                array('O site funciona bem no celular?', 'Sim. Todo projeto é pensado primeiro para telas pequenas e testado em diferentes tamanhos de tela.'),
+                array('Consigo editar o conteúdo depois?', 'Podemos configurar o site para que você mesmo atualize textos e imagens sem depender de programação. Isso é combinado na proposta.'),
+            ),
+        ),
+        'social-media' => array(
+            'intro' => array(
+                'Redes sociais funcionam melhor quando o perfil é reconhecível à primeira vista. Isso depende de um conjunto visual consistente: cores, tipografia, estilo de imagem e modelos de post que se repetem sem ficarem monótonos.',
+                'Na Vergê Digital, criamos a identidade visual das redes e os modelos de posts, carrosséis e stories para você aplicar com facilidade. Também desenhamos as artes de campanhas e lançamentos, sempre alinhadas ao restante da marca.',
+            ),
+            'para_quem' => array(
+                'Negócios e profissionais que postam com frequência e querem um perfil mais coeso.',
+                'Quem tem pressa e precisa de modelos prontos para usar no dia a dia.',
+                'Marcas que vão lançar um produto, curso ou serviço e precisam de artes de campanha.',
+                'Quem já tem identidade visual e quer adaptá-la para as redes.',
+            ),
+            'influencia' => array(
+                'Quantos formatos entram: feed, carrossel, stories, capas de destaque.',
+                'Se haverá um pacote de modelos reutilizáveis ou artes únicas de campanha.',
+                'Se a identidade visual da marca já está definida.',
+                'A frequência com que as artes serão produzidas.',
+            ),
+            'faq' => array(
+                array('Vocês gerenciam as redes sociais?', 'Nosso foco é o design: identidade, modelos e artes. A rotina de postar e responder fica com você ou com a sua equipe.'),
+                array('Recebo modelos para editar sozinho?', 'Sim, se o projeto incluir modelos editáveis, você os recebe nos formatos combinados na proposta para aplicar no dia a dia.'),
+            ),
+        ),
+    );
+}
+
 function vergedigital_servico_detalhes($slug)
 {
     $servicos = vergedigital_servicos();
@@ -742,6 +864,8 @@ function vergedigital_servico_detalhes($slug)
         return;
     }
     $nome = $servicos[$slug]['nome'];
+    $textos = vergedigital_servico_textos();
+    $texto = isset($textos[$slug]) ? $textos[$slug] : array();
     $objeto = array(
         'identidade-visual' => 'uma identidade visual',
         'sites'             => 'um site',
@@ -767,9 +891,20 @@ function vergedigital_servico_detalhes($slug)
             'Sim: os projetos acima são trabalhos reais da Vergê Digital. Você também encontra estudos de caso completos no nosso Behance.',
         ),
     );
+    if (!empty($texto['faq'])) {
+        $faq = array_merge($texto['faq'], $faq);
+    }
     ?>
     <section class="container servico-detalhes" aria-labelledby="servico-detalhes-titulo">
         <h2 id="servico-detalhes-titulo"><?php echo esc_html($nome); ?> na Vergê Digital</h2>
+
+        <?php if (!empty($texto['intro'])) : ?>
+            <div class="servico-detalhes__intro">
+                <?php foreach ($texto['intro'] as $paragrafo) : ?>
+                    <p><?php echo esc_html($paragrafo); ?></p>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
 
         <div class="servico-detalhes__grade">
             <div>
@@ -789,6 +924,31 @@ function vergedigital_servico_detalhes($slug)
                 </ol>
             </div>
         </div>
+
+        <?php if (!empty($texto['para_quem']) || !empty($texto['influencia'])) : ?>
+            <div class="servico-detalhes__grade">
+                <?php if (!empty($texto['para_quem'])) : ?>
+                    <div>
+                        <h3>Para quem é</h3>
+                        <ul>
+                            <?php foreach ($texto['para_quem'] as $item) : ?>
+                                <li><?php echo esc_html($item); ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
+                <?php if (!empty($texto['influencia'])) : ?>
+                    <div>
+                        <h3>O que influencia prazo e orçamento</h3>
+                        <ul>
+                            <?php foreach ($texto['influencia'] as $item) : ?>
+                                <li><?php echo esc_html($item); ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
 
         <h3>Perguntas frequentes</h3>
         <div class="servico-detalhes__faq">
