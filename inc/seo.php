@@ -478,11 +478,13 @@ add_action('wp_head', 'vergedigital_head_categoria', 2);
 // Robots, sitemap e feeds
 // ---------------------------------------------------------------------------
 
-// noindex,follow em busca interna e em categorias sem projetos (página vazia
-// com "Ops! Conteúdo não encontrado" era um soft 404 para o Google).
+// noindex,follow em busca interna e em categorias sem projetos e sem texto
+// próprio (página vazia era um soft 404 para o Google). Serviço com texto em
+// vergedigital_servico_textos() é indexado mesmo sem projeto.
 function vergedigital_robots($robots)
 {
-    $vazia = is_category() && !have_posts();
+    $vazia = is_category() && !have_posts()
+        && !array_key_exists(get_queried_object()->slug, vergedigital_servico_textos());
     // Arquivos sem conteúdo próprio: tags, autor, datas e as categorias
     // internas ("Exibir na home" e "Sem categoria").
     $arquivo = is_tag() || is_author() || is_date()
@@ -531,9 +533,9 @@ function vergedigital_sitemap_taxonomias($taxonomias)
 }
 add_filter('wp_sitemaps_taxonomies', 'vergedigital_sitemap_taxonomias');
 
-// Sitemap nativo: só os serviços com projeto e o portfólio (Todos, que lista
-// todos os posts mesmo com contagem 0). Ficam fora as categorias internas e
-// as vazias, que têm noindex.
+// Sitemap nativo: os serviços com projeto ou texto próprio e o portfólio
+// (Todos, que lista todos os posts mesmo com contagem 0). Ficam fora as
+// categorias internas e as que têm noindex.
 function vergedigital_sitemap_categorias($args, $taxonomia)
 {
     if ('category' !== $taxonomia) {
@@ -543,7 +545,8 @@ function vergedigital_sitemap_categorias($args, $taxonomia)
     $termos = get_terms(array('taxonomy' => 'category', 'hide_empty' => false));
     if (!is_wp_error($termos)) {
         foreach ($termos as $termo) {
-            $servico = array_key_exists($termo->slug, vergedigital_servicos()) && (int) $termo->count > 0;
+            $servico = array_key_exists($termo->slug, vergedigital_servicos())
+                && ((int) $termo->count > 0 || array_key_exists($termo->slug, vergedigital_servico_textos()));
             if ($servico || 'todos' === $termo->slug) {
                 $ids[] = (int) $termo->term_id;
             }

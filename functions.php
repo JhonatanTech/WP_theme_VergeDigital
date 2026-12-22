@@ -16,7 +16,7 @@ function vergedigital_scripts()
     // custava ~220 ms de CPU no celular à toa. Se algum plugin depender dele,
     // o WordPress ainda o carrega pela dependência, porque fica registrado.
     wp_deregister_script('jquery');
-    wp_register_script('jquery', '//code.jquery.com/jquery-1.11.0.min.js', array(), '1.11.0', true);
+    wp_register_script('jquery', 'https://code.jquery.com/jquery-3.7.1.min.js', array(), '3.7.1', true);
     // jquery-migrate saiu: nenhum código do tema precisa dele. O nome continua
     // registrado (vazio) para não quebrar plugin que o liste como dependência.
     wp_deregister_script('jquery-migrate');

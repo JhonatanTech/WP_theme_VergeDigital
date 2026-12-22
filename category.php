@@ -69,9 +69,11 @@
             <?php }
         } else { ?>
             <div class="container erro-404">
-                <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/404.svg" alt="">
+                <?php if (!array_key_exists(get_queried_object()->slug, vergedigital_servico_textos())) : ?>
+                    <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/404.svg" alt="">
+                <?php endif; ?>
                 <?php /* <p> e não <h1>: a página já tem o H1 com o nome da categoria.
-                     Categoria vazia sai com noindex (inc/seo.php). */ ?>
+                     Categoria vazia e sem texto sai com noindex (inc/seo.php). */ ?>
                 <p class="erro-404__titulo">Ainda não publicamos projetos nesta categoria. Que tal ser o primeiro?</p>
             </div>
         <?php } ?>
