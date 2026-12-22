@@ -103,4 +103,26 @@
     </div>
 </section>
 
+<hr class="container">
+
+<section class="equipe">
+    <div class="container">
+        <h2>Quem faz a Vergê</h2>
+        <div class="equipe__grid">
+            <div class="equipe__pessoa">
+                <h3>Gabrielle Delgado</h3>
+                <p class="equipe__funcao">Design gráfico e editorial</p>
+                <p>Formada em Arquitetura e Urbanismo pela USP, Gabrielle atua em design editorial, identidade visual, embalagens, social media e web design. Já trabalhou com editoras, gravadoras, autores independentes e agências.</p>
+                <a href="https://www.linkedin.com/in/gabriellemsd/" target="_blank" rel="noopener" aria-label="LinkedIn de Gabrielle Delgado">LinkedIn <span class="material-icons-round" aria-hidden="true">arrow_outward</span></a>
+            </div>
+            <div class="equipe__pessoa">
+                <h3>Jhonatan Torres</h3>
+                <p class="equipe__funcao">Desenvolvimento front-end</p>
+                <p>Atua com desenvolvimento web desde 2020, em sites e lojas virtuais, com experiência em WordPress, Magento e SEO técnico. Formação em Gestão da Tecnologia da Informação pela Fatec e pós-graduação em Tecnologias e Inovações Web.</p>
+                <a href="https://www.linkedin.com/in/jhonatanctorres/" target="_blank" rel="noopener" aria-label="LinkedIn de Jhonatan Torres">LinkedIn <span class="material-icons-round" aria-hidden="true">arrow_outward</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
 <?php get_footer(); ?>

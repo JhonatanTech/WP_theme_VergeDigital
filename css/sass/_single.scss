@@ -586,6 +586,47 @@ $leitura-largura: 720px;
         filter: drop-shadow(0 0 15px $color-primary-glow);
     }
 
+    .equipe {
+        padding: $space-6 $space-3;
+
+        h2 {
+            font-weight: 400;
+            margin-bottom: $space-4;
+            text-align: left;
+        }
+    }
+
+    .equipe__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: $space-4;
+    }
+
+    .equipe__pessoa {
+        background: $color-secondary;
+        border-radius: 16px;
+        padding: $space-4;
+
+        h3 {
+            margin-bottom: $space-2;
+        }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: $space-3;
+            color: $color-primary;
+
+            @include focus-ring;
+        }
+    }
+
+    .equipe__funcao {
+        color: $color-primary;
+        margin-bottom: $space-2;
+    }
+
 }
 // Cabeçalho do case: serviço (link para a categoria) + título H1.
 .single .case-header {
