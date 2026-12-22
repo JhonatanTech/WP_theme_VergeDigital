@@ -617,6 +617,7 @@ $leitura-largura: 720px;
             display: inline-flex;
             align-items: center;
             gap: 4px;
+            min-height: 24px;
             margin-top: $space-3;
             color: $color-primary;
 
