@@ -24,7 +24,7 @@ $leitura-largura: 720px;
         padding: $space-5 0 $space-7;
     }
 
-    > :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, .wp-block-group, .wp-block-quote, .wp-block-list) {
+    > :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, .wp-block-group, .wp-block-quote, .wp-block-list, hr) {
         max-width: $leitura-largura;
         margin-left: auto;
         margin-right: auto;
@@ -635,16 +635,18 @@ $leitura-largura: 720px;
 .single .case-header {
     max-width: 720px;
     margin: $space-7 auto 0;
-    padding: 0 $space-3;
+    // Sem padding lateral: com box-sizing, ele deixava o título 24px para
+    // dentro em relação ao texto do post (720px).
+    padding: 0;
 
     @include tablet {
         margin-top: $space-5;
-        padding: 0;
     }
 
     &__servico {
         display: inline-block;
-        margin-bottom: $space-2;
+        padding: 4px 0;
+        margin-bottom: $space-1;
         color: $color-primary;
         font-size: $text-small;
         font-weight: 600;
@@ -669,6 +671,11 @@ $leitura-largura: 720px;
 // O título agora fica no cabeçalho: o conteúdo começa mais perto dele.
 .single .case-header + .content {
     padding-top: $space-5;
+
+    // Post que começa com subtítulo somaria a margem dele a esse espaço.
+    > :first-child {
+        margin-top: 0;
+    }
 }
 
 // Fim do case: chamada para orçamento + projetos relacionados.

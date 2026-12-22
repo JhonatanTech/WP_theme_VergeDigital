@@ -32,12 +32,12 @@ $vd_servico = vergedigital_servico_do_post();
 $vd_servico_nome = $vd_servico ? vergedigital_servicos()[$vd_servico->slug]['nome'] : '';
 ?>
 <section class="container">
-    <header class="case-header">
+    <div class="case-header">
         <?php if ($vd_servico) : ?>
             <a class="case-header__servico" href="<?php echo esc_url(get_category_link($vd_servico)); ?>"><?php echo esc_html($vd_servico_nome); ?></a>
         <?php endif; ?>
         <h1 class="case-header__titulo"><?php the_title(); ?></h1>
-    </header>
+    </div>
 
     <div class="content"><?php the_content(); ?></div>
 </section>
