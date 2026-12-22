@@ -26,7 +26,7 @@
         <div class="footer-card__wordmark" aria-hidden="true"><span>Vergê</span></div>
     </div>
 
-    <p class="copyright">© <?php echo date('Y'); ?> por VERGÊ DIGITAL</p>
+    <p class="copyright">© <?php echo date('Y'); ?> por VERGÊ DIGITAL · CNPJ <?php echo esc_html(vergedigital_empresa()['cnpj']); ?></p>
 </footer>
 
 <?php /* Footer WordPress */ ?>

@@ -26,6 +26,7 @@ function vergedigital_empresa()
         'estado'     => 'SP',
         'pais'       => 'BR',
         'fundacao'   => '2025',
+        'cnpj'       => '64.031.478/0001-61',
         'instagram'  => 'https://www.instagram.com/vergedigital_/',
         'behance'    => 'https://www.behance.net/vergedigital_',
     );
@@ -314,6 +315,7 @@ function vergedigital_schema_organizacao()
         'email'        => $e['email'],
         'telephone'    => $e['telefone'],
         'foundingDate' => $e['fundacao'],
+        'taxID'        => $e['cnpj'],
         'address'      => array(
             '@type'           => 'PostalAddress',
             'addressLocality' => $e['cidade'],
