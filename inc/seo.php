@@ -197,7 +197,10 @@ function vergedigital_titulo_case($partes)
         return $partes;
     }
     $nome = vergedigital_servicos()[$servico->slug]['nome'];
-    if (false === mb_stripos($partes['title'], $nome)) {
+    // Título já longo fica sem o serviço: o Google cortaria o fim
+    // (" – Vergê Digital" soma 16 caracteres; o teto é 65).
+    $tamanho = mb_strlen($partes['title'] . ' | ' . $nome) + 16;
+    if (false === mb_stripos($partes['title'], $nome) && $tamanho <= 65) {
         $partes['title'] .= ' | ' . $nome;
     }
     return $partes;

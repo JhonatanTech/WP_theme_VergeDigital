@@ -481,6 +481,7 @@ $leitura-largura: 720px;
 
                 img {
                     width: 100%;
+                    height: auto;
                 }
             }
         }
@@ -582,6 +583,7 @@ $leitura-largura: 720px;
 
     .essencia__imagem img {
         width: 100%;
+        height: auto;
         max-width: 400px;
         filter: drop-shadow(0 0 15px $color-primary-glow);
     }

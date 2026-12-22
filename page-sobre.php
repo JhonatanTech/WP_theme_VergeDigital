@@ -17,7 +17,7 @@
 
             <a class="servico-box destaque" href="<?php echo esc_url(vergedigital_link_servico('identidade-visual')); ?>">
                 <div class="servico-box__icone">
-                    <img src="<?php echo get_template_directory_uri(); ?>/img/identidade.webp" alt="Identidade visual">
+                    <img src="<?php echo get_template_directory_uri(); ?>/img/identidade.webp" width="700" height="467" alt="Identidade visual">
                 </div>
                 <div class="servico-box__conteudo">
                     <h3>Identidade visual</h3>
@@ -30,7 +30,7 @@
 
             <a class="servico-box" href="<?php echo esc_url(vergedigital_link_servico('design-grafico')); ?>">
                 <div class="servico-box__icone">
-                    <img src="<?php echo get_template_directory_uri(); ?>/img/grafico.webp" alt="Design gráfico">
+                    <img src="<?php echo get_template_directory_uri(); ?>/img/grafico.webp" width="700" height="467" alt="Design gráfico">
                 </div>
                 <div class="servico-box__conteudo">
                     <h3>Design gráfico</h3>
@@ -43,7 +43,7 @@
 
             <a class="servico-box" href="<?php echo esc_url(vergedigital_link_servico('editorial')); ?>">
                 <div class="servico-box__icone">
-                    <img src="<?php echo get_template_directory_uri(); ?>/img/editorial.webp" alt="Design editorial">
+                    <img src="<?php echo get_template_directory_uri(); ?>/img/editorial.webp" width="700" height="467" alt="Design editorial">
                 </div>
                 <div class="servico-box__conteudo">
                     <h3>Design editorial</h3>
@@ -56,14 +56,14 @@
 
             <a class="servico-box" href="<?php echo esc_url(vergedigital_link_servico('sites')); ?>">
                 <div class="servico-box__icone">
-                    <img src="<?php echo get_template_directory_uri(); ?>/img/webdesign.webp" alt="Webdesign & Programação">
+                    <img src="<?php echo get_template_directory_uri(); ?>/img/webdesign.webp" width="700" height="467" alt="Webdesign & Programação">
                 </div>
                 <div class="servico-box__conteudo">
                     <h3>Webdesign & Programação</h3>
                     <p>Seu site está pronto para impressionar? Criamos plataformas intuitivas, responsivas e com design estratégico.</p>
                 </div>
                 <div class="servico-box__mockup">
-                    <img src="<?php echo get_template_directory_uri(); ?>/img/mockup-note.png" alt="Mac Pro 16">
+                    <img src="<?php echo get_template_directory_uri(); ?>/img/mockup-note.png" width="808" height="480" alt="Mac Pro 16">
                 </div>
                 <div class="servico-box__action">
                     <span class="material-icons-round">arrow_outward</span>
@@ -72,7 +72,7 @@
 
             <a class="servico-box" href="<?php echo esc_url(vergedigital_link_servico('social-media')); ?>">
                 <div class="servico-box__icone">
-                    <img src="<?php echo get_template_directory_uri(); ?>/img/socialmedia.webp" alt="Social media">
+                    <img src="<?php echo get_template_directory_uri(); ?>/img/socialmedia.webp" width="700" height="467" alt="Social media">
                 </div>
                 <div class="servico-box__conteudo">
                     <h3>Social media</h3>
@@ -98,7 +98,7 @@
             </p>
         </div>
         <div class="essencia__imagem">
-            <img src="<?php echo get_template_directory_uri(); ?>/img/isotipo-glass.webp" alt="Forma abstrata" />
+            <img src="<?php echo get_template_directory_uri(); ?>/img/isotipo-glass.webp" width="800" height="533" alt="Forma abstrata" />
         </div>
     </div>
 </section>

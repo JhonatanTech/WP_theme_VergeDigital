@@ -79,6 +79,11 @@ footer {
             gap: $space-1;
 
             a {
+                // Área de toque de pelo menos 24px (WCAG 2.5.8).
+                min-height: 24px;
+                display: flex;
+                align-items: center;
+
                 color: $text-color;
                 text-decoration: none;
                 font-size: $text-base;
@@ -282,4 +287,9 @@ footer {
 
 .slick-slide img{
     width: 100%;
+}
+
+.footer-card__contact p a {
+    display: inline-block;
+    padding: 3px 0;
 }
